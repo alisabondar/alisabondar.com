@@ -25,6 +25,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const [flipped, setFlipped] = useState(false);
   const lastPointerType = useRef<string>('');
   const { details } = project;
+  const liveUrl = project.livePreview === false ? undefined : project.url;
   const photo = project.art === 'construction' ? <ConstructionSign label={`${project.title}: under construction`} /> : undefined;
 
   if (!details) {
@@ -35,7 +36,7 @@ export function ProjectCard({ project }: { project: Project }) {
           variant="project"
           title={project.title}
           image={project.screenshot}
-          liveUrl={project.url}
+          liveUrl={liveUrl}
           photo={photo}
           tape="none"
           enableMouseTilt
@@ -68,7 +69,7 @@ export function ProjectCard({ project }: { project: Project }) {
             variant="project"
             title={project.title}
             image={project.screenshot}
-            liveUrl={project.url}
+            liveUrl={liveUrl}
             photo={photo}
             showCaption={false}
             tape="none"

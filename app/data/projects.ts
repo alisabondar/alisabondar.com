@@ -12,6 +12,9 @@ export interface Project {
   title: string;
   /** Live site. Projects without one (not deployed yet) show `art` instead of a live preview. */
   url?: string;
+  /** false: show the screenshot on the print instead of a live preview of `url` (e.g. when the live site opens
+   *  on a setup screen). The "Live site" link still goes to `url`. */
+  livePreview?: false;
   screenshot?: string;
   /** Illustration for the photo area when there's no site to preview yet. */
   art?: 'construction';
@@ -57,6 +60,9 @@ export const projects: Project[] = [
   },
   {
     title: 'Daily Diff',
+    url: 'https://daily-diff-news.vercel.app/',
+    // New visitors land on a setup form; the screenshot of a finished front page shows the product better.
+    livePreview: false,
     screenshot: '/daily-diff-v2.png',
     details: {
       pitch: 'A local-first daily AI & tech briefing: it reads your feeds, groups and ranks the stories with the LLM of your choice, and serves a short front page.',
