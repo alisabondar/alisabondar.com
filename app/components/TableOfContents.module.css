@@ -1,4 +1,6 @@
 .nav {
+  /* Inactive labels: a deeper coral on paper for contrast; the brighter coral reads fine on the dark page. */
+  --nav-muted: 196 84 76;
   position: fixed;
   right: 1rem;
   top: calc(50% - 60px);
@@ -65,16 +67,21 @@
 }
 
 .buttonInactive {
-  color: rgb(246 132 124 / 0.5);
+  color: rgb(var(--nav-muted) / 0.72);
 }
 
 .buttonInactive:hover {
-  color: rgb(246 132 124 / 0.78);
+  color: rgb(246 132 124);
 }
 
+/* A soft halo in the page color keeps the labels readable where they cross the collage's photos. */
 .label {
   position: relative;
   z-index: 10;
+  text-shadow:
+    0 0 2px var(--background),
+    0 0 8px var(--background),
+    0 0 14px var(--background);
 }
 
 .indicator {
@@ -99,4 +106,8 @@
   outline: 2px solid rgb(246 132 124);
   outline-offset: 2px;
   border-radius: 0.375rem;
+}
+
+:global(:root[data-theme='dark']) .nav {
+  --nav-muted: 246 132 124;
 }

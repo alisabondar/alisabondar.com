@@ -39,6 +39,18 @@ The Journey section's height is computed at render time and applied with a CSS m
 - Components whose props don't change while scrolling (`Polaroid`, sticky notes, the background, the contribution graph) are memoized.
 - The Impact section only updates state when a rounded opacity actually changes.
 - The stat counters write to the DOM directly instead of re-rendering React each frame.
+- `Impact` and `Projects` are memoized; Projects only receives its rounded hand-off value, so neither re-renders on every scroll frame.
+- Layout-dependent values (the Journey's end, the page height) are measured on resize, not per frame.
+- No `backdrop-filter` over scrolling content (it re-blurs every frame); panels use an opaque-enough wash instead.
+- Live project previews (each a whole running app in an iframe) unload when their card is far off-screen.
+
+### Depth
+
+The background paper and the floating icons drift at different, slower rates than the content, and each Journey card sits at its own depth, so cards pass each other instead of moving as one sheet. All of it is off for `prefers-reduced-motion`, and the card depth is off on phones.
+
+### Dark mode
+
+Follows the OS setting until the reader picks one with the toggle (top right), which is remembered. A script in `<head>` sets `data-theme` before first paint, so there's no flash. Page colors come from the `--ink` / `--wash` tokens in `globals.css`; prints and sticky notes stay paper-colored in both themes.
 
 ### Accessibility
 

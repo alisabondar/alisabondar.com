@@ -1,0 +1,60 @@
+.page {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+/* Tilted and scaled like the hero headshot. */
+.print {
+  transform: rotate(-3deg) scale(0.72);
+  margin-block: -2.5rem -1rem;
+}
+
+.heading {
+  margin: 0 0 0.75rem;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.text {
+  margin: 0 0 1.75rem;
+  font-size: 1.125rem;
+  color: rgb(var(--ink) / 0.68);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid rgb(var(--ink) / 0.8);
+  border-radius: 9999px;
+  font-weight: 600;
+  color: rgb(var(--ink));
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.link:hover {
+  background: rgb(var(--ink));
+  color: var(--background);
+}
+
+.link:focus-visible {
+  outline: 2px solid rgb(246 132 124);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .heading {
+    font-size: 3.5rem;
+  }
+}

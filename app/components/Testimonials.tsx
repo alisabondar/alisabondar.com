@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { testimonials } from '../data/career';
+import { RECOMMENDATIONS_URL, testimonials } from '../data/career';
 import { usePrefersReducedMotion } from '../utils/usePrefersReducedMotion';
 import styles from './Impact.module.css';
 
@@ -39,11 +39,17 @@ export function Testimonials() {
         if (!e.currentTarget.contains(e.relatedTarget)) setHasFocus(false);
       }}
     >
-      <div className={styles.backdrop} style={{ background: 'rgba(255, 255, 255, 0.36)' }} />
+      <div className={styles.backdrop} style={{ background: 'rgb(var(--wash) / 0.5)' }} />
       <div className={styles.testimonialViewport} aria-live={isRotating ? 'off' : 'polite'}>
         <div key={activeIndex} className={styles.testimonialSlide}>
           <blockquote className={styles.testimonialQuote}>&ldquo;{active.quote}&rdquo;</blockquote>
-          <p className={styles.testimonialAttribution}>— {active.attribution}</p>
+          <p className={styles.testimonialAttribution}>
+            —{' '}
+            <a href={RECOMMENDATIONS_URL} target="_blank" rel="noopener noreferrer" className={styles.testimonialLink}>
+              {active.attribution}
+              <span className="sr-only"> (full recommendation on LinkedIn, opens in a new tab)</span>
+            </a>
+          </p>
         </div>
       </div>
       <div className={styles.testimonialDots}>

@@ -3,6 +3,7 @@
 import { memo, type CSSProperties } from 'react';
 import { useIsMobile, PHASE_TIMING } from '../utils/responsive';
 import { useTilt } from '../utils/useTilt';
+import { usePrefersReducedMotion } from '../utils/usePrefersReducedMotion';
 import { Polaroid } from './Polaroid';
 import styles from './Journey.module.css';
 import { timelineItems, type TimelineItem } from '../data/timeline';
@@ -28,6 +29,16 @@ export interface JourneyProps {
   scrollProgress: number;
   isPastJourney?: boolean;
 }
+
+/**
+ * Depth parallax for the card strip (desktop). Each card sits at its own depth, from -1 (farther from the
+ * reader) to 1 (nearer), and drifts by its distance from the middle of the screen times its depth, so cards
+ * pass each other at slightly different speeds instead of moving as one sheet. The card in focus is at the
+ * middle, so its own resting place never changes.
+ */
+const CARD_DEPTHS = [0.6, -0.8, 1, -0.4, 0.2, -1, 0.8, -0.6, 0.4, -0.2];
+/** Drift per vh of distance from the screen's middle, at depth ±1 (so ±6vh at the top and bottom edges). */
+const DEPTH_PARALLAX = 0.12;
 
 function getPlacement(index: number): { left: number; rotate: number } {
   return EVENT_PLACEMENTS[index % EVENT_PLACEMENTS.length] ?? EVENT_PLACEMENTS[0];
@@ -63,6 +74,8 @@ const StickyNote = memo(function StickyNote({ item, index }: { item: TimelineIte
 
 export const Journey = ({ scrollProgress }: JourneyProps) => {
   const isMobile = useIsMobile();
+  const reducedMotion = usePrefersReducedMotion();
+  const depthParallax = isMobile || reducedMotion ? 0 : DEPTH_PARALLAX;
   const heroScrolledPast = scrollProgress >= JOURNEY_SHOW_START;
 
   const journeyLocalProgress = heroScrolledPast
@@ -131,14 +144,13 @@ export const Journey = ({ scrollProgress }: JourneyProps) => {
       {heroScrolledPast && (
         <div className="w-full h-full">
         <div
-          className="absolute inset-0 transition-opacity duration-500 ease-out"
+          className="absolute inset-0"
           style={{
             transform: `translateY(${effectiveEntranceTranslateY}vh)`,
             opacity:
               (isMobile
                 ? Math.max(0, (effectiveEnterProgress - MOBILE_HERO_FADE_SHARE) / (1 - MOBILE_HERO_FADE_SHARE))
                 : Math.min(1, effectiveEnterProgress * 2)) * exitOpacity,
-            transition: isMobile ? 'none' : 'transform 0.2s ease-out',
           }}
         >
           <div
@@ -148,7 +160,7 @@ export const Journey = ({ scrollProgress }: JourneyProps) => {
               opacity: headerOpacity,
             }}
           >
-            <h2 className="text-4xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-black">Journey</h2>
+            <h2 className="text-4xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-foreground">Journey</h2>
           </div>
           <div className={styles.eventsZone}>
         <div
@@ -199,6 +211,10 @@ export const Journey = ({ scrollProgress }: JourneyProps) => {
             const zIndexValue = 1000 + index;
 
             const topValue = stripTopOffsetVh + index * EVENT_HEIGHT_VH;
+            // Distance from the screen's middle, capped just past the edges so cards still on their way in
+            // don't carry a large offset with them.
+            const fromMiddle = Math.max(-60, Math.min(60, topValue + stripTranslateY - 50));
+            const depthY = fromMiddle * CARD_DEPTHS[index % CARD_DEPTHS.length] * depthParallax;
 
             return (
               <div
@@ -208,7 +224,7 @@ export const Journey = ({ scrollProgress }: JourneyProps) => {
                   top: `${topValue}vh`,
                   left: `${leftPercent}%`,
                   zIndex: zIndexValue,
-                  transform: `translate(-50%, -50%) rotate(${placement.rotate}deg) scale(${scale})`,
+                  transform: `translate(-50%, calc(-50% + ${depthY.toFixed(2)}vh)) rotate(${placement.rotate}deg) scale(${scale})`,
                   opacity: solidity,
                   '--card-veil': (1 - presence).toFixed(3),
                 } as CSSProperties}

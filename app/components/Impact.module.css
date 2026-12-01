@@ -53,7 +53,7 @@
 .heading {
   font-size: 2.25rem;
   font-weight: 700;
-  color: rgb(0 0 0);
+  color: rgb(var(--ink));
   margin-bottom: 3rem;
 }
 
@@ -93,7 +93,6 @@
 .backdrop {
   position: absolute;
   inset: 0;
-  backdrop-filter: blur(12px);
   transition: all 0.5s;
   pointer-events: none;
 }
@@ -174,7 +173,7 @@
 .companyName {
   font-size: 1.5rem;
   font-weight: 700;
-  background: linear-gradient(to right, rgb(0 0 0), rgb(0 0 0 / 0.9), rgb(0 0 0 / 0.7));
+  background: linear-gradient(to right, rgb(var(--ink)), rgb(var(--ink) / 0.9), rgb(var(--ink) / 0.7));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -195,12 +194,11 @@
 .role {
   font-size: 1rem;
   font-weight: 600;
-  color: rgb(0 0 0 / 0.9);
+  color: rgb(var(--ink) / 0.9);
   padding: 0.25rem 0.75rem;
   border-radius: 9999px;
-  background: rgb(0 0 0 / 0.05);
-  backdrop-filter: blur(4px);
-  border: 1px solid rgb(0 0 0 / 0.2);
+  background: rgb(var(--ink) / 0.05);
+  border: 1px solid rgb(var(--ink) / 0.2);
 }
 
 @media (min-width: 640px) {
@@ -217,7 +215,7 @@
 
 .period {
   font-size: 0.875rem;
-  color: rgb(0 0 0 / 0.6);
+  color: rgb(var(--ink) / 0.6);
   font-weight: 300;
   font-style: italic;
 }
@@ -280,7 +278,7 @@
 .bulletIcon {
   width: 1.25rem;
   height: 1.25rem;
-  color: rgb(0 0 0);
+  color: rgb(var(--ink));
   fill: currentColor;
 }
 
@@ -305,7 +303,7 @@
 .achievementText {
   font-size: 1rem;
   font-weight: 400;
-  color: rgb(0 0 0 / 0.85);
+  color: rgb(var(--ink) / 0.85);
   line-height: 1.625;
   letter-spacing: -0.02rem;
 }
@@ -355,7 +353,7 @@
 .signatureHeading {
   font-size: 2.25rem;
   font-weight: 700;
-  color: rgb(0 0 0);
+  color: rgb(var(--ink));
   margin-bottom: 2rem;
   white-space: nowrap;
 }
@@ -379,7 +377,7 @@
 .signatureWrap {
   display: flex;
   justify-content: flex-end;
-  color: rgb(0 0 0);
+  color: rgb(var(--ink));
 }
 
 
@@ -420,7 +418,7 @@
 .testimonialQuote {
   max-width: 48rem;
   margin: 0;
-  color: rgb(0 0 0);
+  color: rgb(var(--ink));
   font-family: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 1.125rem;
   font-weight: 600;
@@ -430,11 +428,34 @@
 
 .testimonialAttribution {
   margin-top: 1rem;
-  color: rgb(0 0 0 / 0.64);
+  color: rgb(var(--ink) / 0.64);
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0;
   text-transform: uppercase;
+}
+
+/* The name links to the full recommendation on LinkedIn: a dotted underline hints at it without shouting. */
+.testimonialLink {
+  color: inherit;
+  text-decoration: underline dotted rgb(var(--ink) / 0.35);
+  text-underline-offset: 0.3em;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.testimonialLink:hover {
+  color: rgb(196 84 76);
+  text-decoration: underline solid currentColor;
+}
+
+.testimonialLink:focus-visible {
+  outline: 2px solid rgb(246 132 124);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+:global(:root[data-theme='dark']) .testimonialLink:hover {
+  color: rgb(246 132 124);
 }
 
 .contactLinks {
@@ -503,12 +524,11 @@
   justify-content: center;
   width: 3rem;
   height: 3rem;
-  background: rgb(255 255 255 / 0.6);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgb(0 0 0 / 0.2);
+  background: rgb(var(--wash) / 0.75);
+  border: 1px solid rgb(var(--ink) / 0.2);
   border-radius: 0.75rem;
   transition: all 0.5s;
-  color: rgb(0 0 0);
+  color: rgb(var(--ink));
 }
 
 /* Icon plus a small label: phones have no table of contents, so this row is how they find the resume. */
@@ -517,7 +537,7 @@
   flex-direction: column;
   align-items: center;
   gap: 0.4rem;
-  color: rgb(0 0 0 / 0.7);
+  color: rgb(var(--ink) / 0.7);
   text-decoration: none;
 }
 
@@ -529,10 +549,10 @@
 
 .contactItem:hover .contactLink,
 .contactLink:hover {
-  border-color: rgb(0 0 0 / 0.4);
+  border-color: rgb(var(--ink) / 0.4);
   box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.1);
   transform: scale(1.1);
-  color: rgb(0 0 0 / 0.9);
+  color: rgb(var(--ink) / 0.9);
 }
 
 @media (min-width: 640px) {
@@ -583,12 +603,12 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 9999px;
-  background: rgb(0 0 0 / 0.18);
+  background: rgb(var(--ink) / 0.18);
   transition: background 0.3s, transform 0.3s;
 }
 
 .testimonialDot:hover::before {
-  background: rgb(0 0 0 / 0.4);
+  background: rgb(var(--ink) / 0.4);
 }
 
 .testimonialDotActive::before {

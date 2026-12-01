@@ -76,12 +76,6 @@
   backface-visibility: hidden;
 }
 
-@media (min-width: 641px) {
-  .eventsScroll {
-    transition: transform 0.2s ease-out;
-  }
-}
-
 .eventCardOuter {
   perspective: 500px;
   transform-style: preserve-3d;
@@ -257,4 +251,9 @@
     max-width: 15rem;
     width: 15rem;
   }
+}
+
+/* Dark: Post-its are still paper, just in dimmer light. */
+:global(:root[data-theme='dark']) .stickyContent {
+  filter: brightness(0.86);
 }

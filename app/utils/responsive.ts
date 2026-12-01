@@ -1,22 +1,26 @@
-import { useState, useEffect, useRef, RefObject } from 'react';
+import { useState, useEffect, useRef, useSyncExternalStore, RefObject } from 'react';
 import { BREAKPOINTS, PHASE_TIMING } from '../constants';
 
 export { BREAKPOINTS, PHASE_TIMING };
 
+const MOBILE_QUERY = `(max-width: ${BREAKPOINTS.MOBILE - 0.02}px)`;
+
+function subscribeMobile(onChange: () => void) {
+  const mql = window.matchMedia(MOBILE_QUERY);
+  mql.addEventListener('change', onChange);
+  return () => mql.removeEventListener('change', onChange);
+}
+
+/**
+ * True below the mobile breakpoint. Backed by matchMedia, so it only notifies when the breakpoint is crossed,
+ * not on every resize event. The server snapshot is false, as before.
+ */
 export function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < BREAKPOINTS.MOBILE);
-    };
-
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
-  return isMobile;
+  return useSyncExternalStore(
+    subscribeMobile,
+    () => window.matchMedia(MOBILE_QUERY).matches,
+    () => false
+  );
 }
 
 export function calculateFadeOpacity(
@@ -82,7 +86,8 @@ export function useViewportFade(
       }
 
       const progress = (fadeInStart - sectionTop) / fadeInDistance;
-      setOpacity(Math.max(0, Math.min(1, progress)));
+      // Two decimals is finer than the eye can see in a fade, and lets React skip renders between steps.
+      setOpacity(Math.round(Math.max(0, Math.min(1, progress)) * 100) / 100);
       setVisibility('visible');
     };
 

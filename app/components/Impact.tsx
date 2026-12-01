@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { GitHubActivityGraph, type YearData } from './GitHubActivityGraph';
 import { ImpactStats } from './ImpactStats';
 import { Testimonials } from './Testimonials';
@@ -31,7 +31,8 @@ function sameValues(a: number[], b: number[]) {
   return a.length === b.length && a.every((v, i) => v === b[i]);
 }
 
-export const Impact = ({ contributionYears }: ImpactProps) => {
+// Memoized: Home re-renders on every scroll frame, but Impact tracks its own scroll position.
+export const Impact = memo(function Impact({ contributionYears }: ImpactProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const achievementRefs = useRef<(HTMLLIElement | null)[]>([]);
   const headerRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -195,7 +196,7 @@ export const Impact = ({ contributionYears }: ImpactProps) => {
         <ImpactStats />
 
         <div className={styles.jobsWrap} style={{ opacity: lastJobOpacity }}>
-          <div className={styles.backdrop} style={{ background: 'rgba(255, 255, 255, 0.36)' }} />
+          <div className={styles.backdrop} style={{ background: 'rgb(var(--wash) / 0.5)' }} />
 
           <div className={styles.graphWrap}>
             <GitHubActivityGraph years={contributionYears} />
@@ -255,7 +256,7 @@ export const Impact = ({ contributionYears }: ImpactProps) => {
                                 aria-hidden
                               >
                                 <path d="M12 2L13.5 8.5L20 10L13.5 11.5L12 18L10.5 11.5L4 10L10.5 8.5L12 2Z" />
-                                <circle cx="12" cy="10" r="1.5" fill="rgba(255, 255, 255, 1)" />
+                                <circle cx="12" cy="10" r="1.5" style={{ fill: "rgb(var(--wash))" }} />
                               </svg>
                             </div>
                             <p className={styles.achievementText}>
@@ -339,4 +340,4 @@ export const Impact = ({ contributionYears }: ImpactProps) => {
       </section>
     </section>
   );
-};
+});

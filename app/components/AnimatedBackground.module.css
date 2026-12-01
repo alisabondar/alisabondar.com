@@ -1,4 +1,13 @@
-.svgBackground {
+/* Moved as one piece by the parallax (AnimatedBackground.tsx). Oversized by half the parallax travel
+   (PAPER_SHIFT_VH / 2) at top and bottom. */
+.paperLayer {
+  position: absolute;
+  inset: -3vh 0;
+  will-change: transform;
+}
+
+.svgBackground,
+.prints {
   position: absolute;
   inset: 0;
   background-image: url('/collage-paper-bg-v2.webp');
@@ -9,8 +18,14 @@
   transition: opacity 0.4s ease;
 }
 
+/* Only used in dark mode (below). */
+.prints {
+  display: none;
+}
+
 @media (max-width: 640px) {
-  .svgBackground {
+  .svgBackground,
+  .prints {
     background-size: cover;
     background-position: center center;
     min-height: 100%;
@@ -119,6 +134,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  will-change: transform;
 }
 
 @media (max-width: 640px) {
@@ -211,4 +227,32 @@
 
 .iconHighlighted .iconInner {
   transform: scale(1.35);
+}
+
+/* Dark: the collage as a negative. Inverting flips light and dark; rotating the hue back keeps the coral and
+   cream scraps warm instead of turning them teal. */
+:global(:root[data-theme='dark']) .svgBackground {
+  filter: invert(0.9) hue-rotate(180deg) saturate(0.5) brightness(0.85) contrast(1.05);
+}
+
+/* ...except the three photo prints in the collage, which inverting turns into stark X-rays. A second, positive
+   copy of the collage shows through a mask of just those prints, dimmed like the Journey's own prints. The mask
+   (collage-prints-mask.png, same size as the collage and placed the same way so the two line up) covers each
+   print's photo and white frame but not its tape, so the tape stays inverted in one piece. */
+:global(:root[data-theme='dark']) .prints {
+  display: block;
+  filter: brightness(0.78) contrast(0.92) sepia(0.12);
+  -webkit-mask: url('/collage-prints-mask.png') center / cover no-repeat;
+  mask: url('/collage-prints-mask.png') center / cover no-repeat;
+}
+
+:global(:root[data-theme='dark']) .icon {
+  filter: brightness(0) invert(80%) sepia(20%);
+  --icon-opacity: 0.2;
+}
+
+:global(:root[data-theme='dark']) .iconHighlighted {
+  --icon-opacity: 0.9;
+  filter: brightness(0) saturate(100%) invert(62%) sepia(41%) saturate(1176%) hue-rotate(316deg) brightness(98%) contrast(94%)
+    drop-shadow(0 0 6px rgb(246 132 124 / 0.45));
 }

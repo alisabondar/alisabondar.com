@@ -11,6 +11,11 @@
   /* Paper tone sampled from the collage background, so the instant before it loads isn't stark white. */
   --background: #f9f0dd;
   --foreground: #171717;
+  /* Page text and hairlines as an RGB triplet, so each use picks its own alpha: rgb(var(--ink) / 0.6). */
+  --ink: 0 0 0;
+  /* Light panels laid over the collage (stat cards, contact buttons, tooltips). */
+  --wash: 255 255 255;
+  color-scheme: light;
   /* Playball runs small for its point size; every handwritten element multiplies its font size by this. */
   --handwriting-scale: 1.35;
   /* Faint paper fiber texture, layered over the photo prints and the post-its. */
@@ -26,6 +31,30 @@
     0 3px 6px rgb(0 0 0 / 0.08),
     0 12px 24px -6px rgb(0 0 0 / 0.22),
     0 28px 48px -18px rgb(0 0 0 / 0.28);
+}
+
+/*
+ * Dark: the collage as a photographic negative. The paper turns near-black and the torn black scraps turn pale
+ * grey (AnimatedBackground.module.css), while prints and sticky notes stay paper (dark ink on light stock, a
+ * little dimmer) because they're physical objects lying on it. Set by the theme script in layout.tsx, which
+ * follows the OS setting until the reader picks one with the toggle.
+ */
+:root[data-theme="dark"] {
+  /* Matches the inverted paper, so out-of-focus Journey cards veil into the page rather than a blotch. */
+  --background: #27211c;
+  --foreground: #f0ece4;
+  --ink: 240 236 228;
+  --wash: 34 32 30;
+  color-scheme: dark;
+  --print-stock:
+    var(--paper-grain),
+    linear-gradient(165deg, #ece6da 0%, #e2dbcd 55%, #d6cebf 100%);
+  --print-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.2),
+    0 1px 1px rgb(0 0 0 / 0.3),
+    0 3px 6px rgb(0 0 0 / 0.3),
+    0 12px 24px -6px rgb(0 0 0 / 0.5),
+    0 28px 48px -18px rgb(0 0 0 / 0.6);
 }
 
 @theme inline {

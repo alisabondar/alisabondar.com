@@ -3,7 +3,16 @@
 import { memo, useRef, useState, useCallback, useEffect } from 'react';
 import Image from 'next/image';
 import { icons } from '../constants';
+import { usePrefersReducedMotion } from '../utils/usePrefersReducedMotion';
 import styles from './AnimatedBackground.module.css';
+
+/**
+ * Depth parallax: over the whole page, the paper drifts up by PAPER_SHIFT_VH and the icons (nearer the
+ * reader) by ICONS_SHIFT_VH, both much slower than the content, so the page reads as layers. Each layer is
+ * centered on its travel (+half at the top, -half at the bottom) and the paper is oversized to cover it.
+ */
+const PAPER_SHIFT_VH = 6;
+const ICONS_SHIFT_VH = 16;
 
 function getIconDelay(delay: number, isDesktop: boolean) {
   return isDesktop ? Math.min(delay * 0.2, 0.5) : delay;
@@ -18,6 +27,49 @@ export const AnimatedBackground = memo(function AnimatedBackground({ highlighted
   const [iconsReady, setIconsReady] = useState(false);
   const [isDesktop, setIsDesktop] = useState(true);
   const loadedCount = useRef(0);
+  const paperRef = useRef<HTMLDivElement>(null);
+  const iconsRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = usePrefersReducedMotion();
+
+  // Written straight to the two layers' transforms (compositor-only), never through React state.
+  useEffect(() => {
+    const paper = paperRef.current;
+    const iconsLayer = iconsRef.current;
+    if (!paper || !iconsLayer) return;
+    if (reducedMotion) {
+      paper.style.transform = '';
+      iconsLayer.style.transform = '';
+      return;
+    }
+
+    let rafId: number | null = null;
+    // The page height only changes with the viewport, so it's measured on resize, not every frame.
+    let max = document.documentElement.scrollHeight - window.innerHeight;
+    const update = () => {
+      rafId = null;
+      const t = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      const offset = 0.5 - t;
+      paper.style.transform = `translate3d(0, ${(offset * PAPER_SHIFT_VH).toFixed(3)}vh, 0)`;
+      iconsLayer.style.transform = `translate3d(0, ${(offset * ICONS_SHIFT_VH).toFixed(3)}vh, 0)`;
+    };
+    const schedule = () => {
+      if (rafId === null) rafId = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    const handleResize = () => {
+      max = document.documentElement.scrollHeight - window.innerHeight;
+      schedule();
+    };
+
+    window.addEventListener('resize', handleResize);
+    update();
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [reducedMotion]);
 
   useEffect(() => {
     const check = () => setIsDesktop(typeof window !== 'undefined' && window.innerWidth >= 641);
@@ -40,9 +92,13 @@ export const AnimatedBackground = memo(function AnimatedBackground({ highlighted
 
   return (
     <div className={styles.container}>
-      <div className={styles.svgBackground} aria-hidden />
+      <div ref={paperRef} className={styles.paperLayer} aria-hidden>
+        <div className={styles.svgBackground} />
+        <div className={styles.prints} />
+      </div>
 
       <div
+        ref={iconsRef}
         className={`${styles.iconsWrap} await-background`}
           aria-hidden
           style={{ visibility: iconsReady ? 'visible' : 'hidden' }}

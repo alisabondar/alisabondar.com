@@ -1,0 +1,46 @@
+/* A round paper button pinned to the top-right corner, on every screen size (phones have no side nav). */
+.toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(var(--ink) / 0.14);
+  background: rgb(var(--wash) / 0.7);
+  color: rgb(var(--ink) / 0.75);
+  box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.toggle:hover {
+  color: rgb(246 132 124);
+  border-color: rgb(246 132 124 / 0.5);
+  transform: rotate(-12deg);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid rgb(246 132 124);
+  outline-offset: 3px;
+}
+
+.toggle svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 1120px) {
+  .toggle {
+    top: 1.5rem;
+    right: 2rem;
+  }
+}

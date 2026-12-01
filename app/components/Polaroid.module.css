@@ -225,3 +225,8 @@
     --fold: 34px;
   }
 }
+
+/* Dark: photos dim a touch with the room so they don't glare off the page. */
+:global(:root[data-theme='dark']) .photoImage {
+  filter: saturate(0.9) contrast(0.96) sepia(0.06) brightness(0.9);
+}

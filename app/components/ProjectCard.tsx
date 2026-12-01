@@ -118,7 +118,7 @@ export function ProjectCard({ project }: { project: Project }) {
       {/* Touch screens can't hover to flip, so name the print underneath. */}
       <p className={styles.touchCaption} aria-hidden>
         {project.title}
-        {details.status ? ` · ${details.status}` : ''} <span className={styles.touchHint}>(tap to flip)</span>
+        {details.status ? ` · ${details.status}` : ''}
       </p>
     </div>
   );

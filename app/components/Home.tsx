@@ -1,16 +1,23 @@
 'use client';
 
 import { useEffect, useState, type CSSProperties } from 'react';
+import { flushSync } from 'react-dom';
 import { AnimatedBackground } from './AnimatedBackground';
 import { Journey } from './Journey';
 import { Projects } from './Projects';
 import { Impact } from './Impact';
 import { Polaroid } from './Polaroid';
 import type { YearData } from './GitHubActivityGraph';
-import { getJourneySectionVh, isMobileViewport, measureJourneyEnd, scrollToProgress } from '../utils/scrollTimeline';
+import {
+  getJourneyExitProgress,
+  getJourneySectionVh,
+  isMobileViewport,
+  measureJourneyEnd,
+  scrollToProgress,
+} from '../utils/scrollTimeline';
 import { scrollToSection } from '../utils/scrollToSection';
 import { useRandomHobby } from '../utils/useRandomHobby';
-import { JOURNEY_SHOW_START, CROSSFADE_END, MOBILE_HERO_FADE_SHARE } from '../constants';
+import { JOURNEY_SHOW_START, CROSSFADE_END, MOBILE_HERO_FADE_SHARE, JOURNEY_EXIT_FADE } from '../constants';
 import { useIsMobile } from '../utils/responsive';
 import styles from './Home.module.css';
 
@@ -41,15 +48,21 @@ export function Home({ contributionYears }: HomeProps) {
 
   useEffect(() => {
     let rafId: number | null = null;
+    // The Journey's end sits at a fixed document offset; it only moves when the layout does (resize), so it's
+    // measured then instead of on every scroll frame.
+    let journeyEnd = measureJourneyEnd();
 
     const updateScrollProgress = () => {
       rafId = null;
       const mobile = isMobileViewport();
-      const journeyEnd = measureJourneyEnd();
       const progress = scrollToProgress(window.scrollY, window.innerHeight, journeyEnd, mobile);
-      // Rounding lets React bail out of renders when sub-pixel scrolling doesn't change anything visible.
-      setScrollProgress(Math.round(progress * 10000) / 10000);
-      setIsPastJourney(mobile && journeyEnd !== undefined && window.scrollY >= journeyEnd);
+      // flushSync renders in this frame, before paint. Left to React's scheduler, the Journey would land a
+      // frame behind the native scroll some frames and not others, which reads as judder.
+      flushSync(() => {
+        // Rounding lets React bail out of renders when sub-pixel scrolling doesn't change anything visible.
+        setScrollProgress(Math.round(progress * 10000) / 10000);
+        setIsPastJourney(mobile && journeyEnd !== undefined && window.scrollY >= journeyEnd);
+      });
     };
 
     const handleScroll = () => {
@@ -57,19 +70,37 @@ export function Home({ contributionYears }: HomeProps) {
       rafId = requestAnimationFrame(updateScrollProgress);
     };
 
+    const handleResize = () => {
+      journeyEnd = measureJourneyEnd();
+      handleScroll();
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll);
+    window.addEventListener('resize', handleResize);
     handleScroll();
 
     return () => {
       if (rafId !== null) cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
+      window.removeEventListener('resize', handleResize);
     };
   }, []);
 
   const crossfade = Math.max(0, Math.min(1, (scrollProgress - JOURNEY_SHOW_START) / (CROSSFADE_END - JOURNEY_SHOW_START)));
   const heroOpacity = 1 - (isMobile ? Math.min(1, crossfade / MOBILE_HERO_FADE_SHARE) : crossfade);
+  // Projects is held back until the last Journey card has faded out, then fades in over the next stretch of the
+  // exit. Passing only this (rounded) value means Projects re-renders during the hand-off, not on every frame.
+  const projectsHandoff =
+    Math.round(
+      Math.max(
+        0,
+        Math.min(
+          1,
+          (getJourneyExitProgress(scrollProgress) - JOURNEY_EXIT_FADE.CARDS_OUT_END) /
+            (JOURNEY_EXIT_FADE.PROJECTS_IN_END - JOURNEY_EXIT_FADE.CARDS_OUT_END)
+        )
+      ) * 100
+    ) / 100;
 
   return (
     <>
@@ -93,7 +124,7 @@ export function Home({ contributionYears }: HomeProps) {
                 <div className={styles.headshot}>
                   <Polaroid variant="portrait" title="Alisa Bondar" image="/headshot.jpg" showCaption={false} />
                 </div>
-                <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-black mb-4">
+                <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground mb-4">
                   Hi, I&apos;m Alisa.
                 </h1>
                 <p className={styles.tagline}>
@@ -108,7 +139,7 @@ export function Home({ contributionYears }: HomeProps) {
                 </p>
                 <div className="flex justify-center mt-6 sm:mt-8">
                   <svg
-                    className="w-5 h-5 sm:w-6 sm:h-6 text-black/80 animate-bounce"
+                    className="w-5 h-5 sm:w-6 sm:h-6 text-foreground/80 animate-bounce"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -125,7 +156,7 @@ export function Home({ contributionYears }: HomeProps) {
           <section id="journey" aria-label="Journey" className={`relative z-10 ${styles.journeySpacer}`} style={journeyHeightVars} />
         </div>
 
-        <Projects scrollProgress={scrollProgress} />
+        <Projects handoff={projectsHandoff} />
         <Impact contributionYears={contributionYears} />
       </main>
     </>

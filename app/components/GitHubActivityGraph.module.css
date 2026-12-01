@@ -60,15 +60,15 @@
 }
 
 .yearButtonActive {
-  color: rgb(0 0 0);
+  color: rgb(var(--ink));
 }
 
 .yearButtonInactive {
-  color: rgb(0 0 0 / 0.6);
+  color: rgb(var(--ink) / 0.6);
 }
 
 .yearButtonInactive:hover {
-  color: rgb(0 0 0 / 0.8);
+  color: rgb(var(--ink) / 0.8);
 }
 
 .yearLabel {
@@ -83,7 +83,7 @@
   transform: translateY(-50%);
   width: 0.125rem;
   height: 0.75rem;
-  background: rgb(0 0 0);
+  background: rgb(var(--ink));
   transition: all 0.3s;
 }
 
@@ -118,7 +118,7 @@
 }
 
 .title {
-  color: rgb(0 0 0);
+  color: rgb(var(--ink));
   font-size: 1.125rem;
   font-weight: 600;
   margin-bottom: 0.25rem;
@@ -148,7 +148,7 @@
 }
 
 .monthLabel {
-  color: rgb(0 0 0 / 0.7);
+  color: rgb(var(--ink) / 0.7);
   font-size: 0.75rem;
   position: absolute;
   top: 0;
@@ -183,7 +183,7 @@
   width: 10px;
   height: 10px;
   border-radius: 2px;
-  border: 1px solid rgb(0 0 0 / 0.4);
+  border: 1px solid rgb(var(--ink) / 0.4);
   transition: all 0.2s;
   cursor: pointer;
   position: relative;
@@ -193,11 +193,11 @@
   width: 10px;
   height: 10px;
   border-radius: 2px;
-  border: 1px solid rgb(0 0 0 / 0.4);
+  border: 1px solid rgb(var(--ink) / 0.4);
 }
 
 .cellHovered {
-  outline: 2px solid rgb(0 0 0);
+  outline: 2px solid rgb(var(--ink));
   outline-offset: 0;
   transform: scale(1.1);
 }
@@ -262,7 +262,7 @@
 }
 
 .mobileYearLabel {
-  color: rgb(0 0 0);
+  color: rgb(var(--ink));
   font-size: 10px;
 }
 
@@ -279,7 +279,7 @@
   border-radius: 0.25rem;
   transition: all 0.2s;
   background: rgb(228 228 231);
-  color: rgb(0 0 0);
+  color: rgb(var(--ink));
   border: none;
   cursor: pointer;
   font-family: inherit;
@@ -287,29 +287,51 @@
 
 .mobileYearButton:hover {
   background: rgb(212 212 216);
-  color: rgb(0 0 0);
+  color: rgb(var(--ink));
 }
 
 .mobileYearButtonActive {
   background: rgb(161 161 170);
-  color: rgb(0 0 0);
+  color: rgb(var(--ink));
 }
 
 .mobileYearButtonActive:hover {
   background: rgb(161 161 170);
-  color: rgb(0 0 0);
+  color: rgb(var(--ink));
 }
 
 .tooltip {
   position: fixed;
   z-index: 50;
-  background: rgb(255 255 255 / 0.95);
-  border: 1px solid rgb(0 0 0 / 0.2);
+  background: rgb(var(--wash) / 0.95);
+  border: 1px solid rgb(var(--ink) / 0.2);
   border-radius: 0.25rem;
   padding: 0.25rem 0.5rem;
-  color: rgb(0 0 0);
+  color: rgb(var(--ink));
   font-size: 0.75rem;
   pointer-events: none;
   white-space: nowrap;
   box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
+
+/* Dark: empty days recede into the page; activity uses GitHub's dark-theme greens. */
+:global(:root[data-theme='dark']) .cell,
+:global(:root[data-theme='dark']) .cellEmpty {
+  border-color: rgb(var(--ink) / 0.12);
+}
+
+:global(:root[data-theme='dark']) .cellLevel0 { background: rgb(var(--ink) / 0.08); }
+:global(:root[data-theme='dark']) .cellLevel0Hover { background: rgb(var(--ink) / 0.16); }
+:global(:root[data-theme='dark']) .cellLevel1 { background: #0e4429; }
+:global(:root[data-theme='dark']) .cellLevel1Hover { background: #145c37; }
+:global(:root[data-theme='dark']) .cellLevel2 { background: #006d32; }
+:global(:root[data-theme='dark']) .cellLevel2Hover { background: #0a8a43; }
+:global(:root[data-theme='dark']) .cellLevel3 { background: #26a641; }
+:global(:root[data-theme='dark']) .cellLevel3Hover { background: #2fbf4f; }
+:global(:root[data-theme='dark']) .cellLevel4 { background: #39d353; }
+:global(:root[data-theme='dark']) .cellLevel4Hover { background: #5ae070; }
+
+:global(:root[data-theme='dark']) .mobileYearButton { background: rgb(var(--ink) / 0.1); }
+:global(:root[data-theme='dark']) .mobileYearButton:hover { background: rgb(var(--ink) / 0.18); }
+:global(:root[data-theme='dark']) .mobileYearButtonActive,
+:global(:root[data-theme='dark']) .mobileYearButtonActive:hover { background: rgb(var(--ink) / 0.3); }

@@ -1,14 +1,13 @@
 'use client';
 
-import { useRef } from 'react';
+import { memo, useRef } from 'react';
 import { useIsMobile, useViewportFade } from '../utils/responsive';
 import { ProjectCard } from './ProjectCard';
 import styles from './Projects.module.css';
 import { projects } from '../data/projects';
-import { getJourneyExitProgress } from '../utils/scrollTimeline';
-import { JOURNEY_EXIT_FADE } from '../constants';
 
-export const Projects = ({ scrollProgress }: { scrollProgress: number }) => {
+/** handoff: 0 → 1 as the Journey hands the screen over to Projects (computed in Home). */
+export const Projects = memo(function Projects({ handoff }: { handoff: number }) {
   const isMobile = useIsMobile();
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -16,15 +15,6 @@ export const Projects = ({ scrollProgress }: { scrollProgress: number }) => {
   // that scrolls away, so tying the fade to position (not scroll progress) keeps the two in step.
   const sectionFade = useViewportFade(sectionRef, { startAt: 0.92, fullAt: 0.5 });
 
-  // Held back until the last Journey card has faded out, then fades in over the next stretch of the exit.
-  const handoff = Math.max(
-    0,
-    Math.min(
-      1,
-      (getJourneyExitProgress(scrollProgress) - JOURNEY_EXIT_FADE.CARDS_OUT_END) /
-        (JOURNEY_EXIT_FADE.PROJECTS_IN_END - JOURNEY_EXIT_FADE.CARDS_OUT_END)
-    )
-  );
   const sectionOpacity = Math.min(sectionFade.opacity, handoff);
 
   return (
@@ -41,7 +31,7 @@ export const Projects = ({ scrollProgress }: { scrollProgress: number }) => {
         ...(isMobile && { minHeight: '100vh' }),
       }}
     >
-      <h2 className="text-4xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-black mb-8 sm:mb-10 md:mb-12">
+      <h2 className="text-4xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-foreground mb-8 sm:mb-10 md:mb-12">
         Projects
       </h2>
 
@@ -56,4 +46,4 @@ export const Projects = ({ scrollProgress }: { scrollProgress: number }) => {
       </div>
     </section>
   );
-};
+});

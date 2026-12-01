@@ -10,9 +10,10 @@ export const TableOfContents = () => {
   const isScrollingRef = useRef(false);
 
   useEffect(() => {
-    const observers: IntersectionObserver[] = [];
+    let rafId: number | null = null;
 
     const updateActiveSection = () => {
+      rafId = null;
       if (isScrollingRef.current) return;
       const scrollPosition = window.scrollY + window.innerHeight * 0.3;
 
@@ -32,38 +33,17 @@ export const TableOfContents = () => {
       }
     };
 
-    SECTIONS.forEach((section) => {
-      const element = document.getElementById(section.id);
-      if (element) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                updateActiveSection();
-              }
-            });
-          },
-          {
-            rootMargin: '-30% 0px -30% 0px',
-            threshold: [0, 0.1, 0.3, 0.5, 0.7, 1],
-          }
-        );
-
-        observer.observe(element);
-        observers.push(observer);
-      }
-    });
-
-    const handleScrollUpdate = () => {
-      updateActiveSection();
+    // One check per frame at most, batched with the page's other scroll work.
+    const handleScroll = () => {
+      if (rafId === null) rafId = requestAnimationFrame(updateActiveSection);
     };
 
-    window.addEventListener('scroll', handleScrollUpdate, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
     updateActiveSection();
 
     return () => {
-      observers.forEach((observer) => observer.disconnect());
-      window.removeEventListener('scroll', handleScrollUpdate);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 
@@ -71,7 +51,11 @@ export const TableOfContents = () => {
     setActiveSection(sectionId);
     isScrollingRef.current = true;
 
-    scrollToSection(sectionId);
+    // Off the home page (e.g. the 404 page) the section isn't here, so go to it on the home page instead.
+    if (!scrollToSection(sectionId)) {
+      window.location.assign(`/#${sectionId}`);
+      return;
+    }
 
     setTimeout(() => {
       isScrollingRef.current = false;

@@ -78,30 +78,25 @@ export const jobs: Job[] = [
   },
 ];
 
+/** Where the full recommendations live; each quote's name links here. */
+export const RECOMMENDATIONS_URL = 'https://www.linkedin.com/in/alisabondar/details/recommendations/';
+
 export const testimonials: Testimonial[] = [
   {
-    quote: '... always happy, always proactive, always seeking to learn more and more...',
-    attribution: 'Fellow SWE',
+    quote: 'Alisa is proactive and never shies away from hard problems.',
+    attribution: 'Billy, Senior Engineer',
   },
   {
-    quote: '... it was immediately clear how appreciated and valued you are by this team.',
-    attribution: 'SWE Manager',
+    quote: '... always seeking to understand the business ‘why’ and exercising real problem solving skills.',
+    attribution: 'Katya, Senior Product Manager',
   },
   {
-    quote: 'Your engineering growth these past few years speaks to your talent and dedication.',
-    attribution: 'Lead Engineer',
+    quote: 'Alisa is an incredibly reliable engineer and dedicated to finding the right solution.',
+    attribution: 'Katelyn, Fellow SWE',
   },
   {
-    quote: 'You make the team a better place just by being in it.',
-    attribution: 'Fellow SWE',
-  },
-  {
-    quote: 'She is one of the pillars of the team.',
-    attribution: 'Former Healthcare Manager',
-  },
-  {
-    quote: 'Thank you for accepting the nomination to be our Graduation Class Speaker!',
-    attribution: 'HR Class of S23 Coordinator',
+    quote: '... I watched her grow into a confident and independent engineer ...',
+    attribution: 'Justin, Senior Engineer & Mentor',
   },
 ];
 

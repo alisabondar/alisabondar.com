@@ -17,8 +17,9 @@ interface LivePreviewProps {
 
 /**
  * A miniature, non-interactive view of a deployed project, so the polaroid always shows the latest version.
- * The iframe mounts only when the card is about to scroll into view, and the screenshot stays on top until
- * the site has loaded, so there's never a blank frame.
+ * The iframe mounts only while the card is on or near the screen (each one is a whole running app, so they're
+ * unloaded again once the reader scrolls well away), and the screenshot stays on top until the site has
+ * loaded, so there's never a blank frame.
  */
 export function LivePreview({ url, title, poster }: LivePreviewProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -39,12 +40,11 @@ export function LivePreview({ url, title, poster }: LivePreviewProps) {
     if (!saveData) {
       visible = new IntersectionObserver(
         ([entry]) => {
-          if (entry.isIntersecting) {
-            setMounted(true);
-            visible?.disconnect();
-          }
+          setMounted(entry.isIntersecting);
+          if (!entry.isIntersecting) setLoaded(false);
         },
-        { rootMargin: '300px' }
+        // Generous margin: load a little before the card arrives, and don't thrash on small scrolls back.
+        { rootMargin: '600px 0px' }
       );
       visible.observe(el);
     }
@@ -82,7 +82,7 @@ export function LivePreview({ url, title, poster }: LivePreviewProps) {
           sizes="(max-width: 640px) 320px, 480px"
           // Eager: a lazy poster shows an empty white frame when the reader jumps straight to Projects.
           loading="eager"
-          className={`${styles.poster} ${loaded ? styles.posterHidden : ''}`}
+          className={`${styles.poster} ${mounted && loaded ? styles.posterHidden : ''}`}
         />
       ) : null}
     </div>
