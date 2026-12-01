@@ -65,9 +65,9 @@ export const projects: Project[] = [
     livePreview: false,
     screenshot: '/daily-diff-v2.png',
     details: {
-      pitch: 'A local-first daily AI & tech briefing: it reads your feeds, groups and ranks the stories with the LLM of your choice, and serves a short front page.',
-      underTheHood: 'Runs entirely on your machine with any provider (Anthropic, OpenAI, Google, Bedrock, or a local Ollama), and builds each day’s digest the first time you open it.',
-      stack: ['TypeScript', 'Node.js', 'LLMs'],
+      pitch: 'A calm daily AI & tech briefing: each morning an LLM reads, groups and ranks the news, and every reader sees it filtered by their own topics and keywords.',
+      underTheHood: 'One scheduled GitHub Actions scrub serves every reader; personal ranking runs in the browser, and settings stay local until you opt into GitHub sign-in.',
+      stack: ['React', 'Supabase', 'GitHub Actions', 'LLMs'],
       status: 'Beta',
       codeUrl: 'https://github.com/alisabondar/daily-diff',
     },
