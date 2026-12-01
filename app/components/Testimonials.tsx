@@ -45,10 +45,14 @@ export function Testimonials() {
           <blockquote className={styles.testimonialQuote}>&ldquo;{active.quote}&rdquo;</blockquote>
           <p className={styles.testimonialAttribution}>
             —{' '}
-            <a href={RECOMMENDATIONS_URL} target="_blank" rel="noopener noreferrer" className={styles.testimonialLink}>
-              {active.attribution}
-              <span className="sr-only"> (full recommendation on LinkedIn, opens in a new tab)</span>
-            </a>
+            {active.onLinkedIn ? (
+              <a href={RECOMMENDATIONS_URL} target="_blank" rel="noopener noreferrer" className={styles.testimonialLink}>
+                {active.attribution}
+                <span className="sr-only"> (full recommendation on LinkedIn, opens in a new tab)</span>
+              </a>
+            ) : (
+              active.attribution
+            )}
           </p>
         </div>
       </div>

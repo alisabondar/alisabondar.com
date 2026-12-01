@@ -14,6 +14,8 @@ export interface Job {
 export interface Testimonial {
   quote: string;
   attribution: string;
+  /** Public LinkedIn recommendations link the name to the full text; private feedback has no link. */
+  onLinkedIn?: boolean;
 }
 
 export const contactLinks: ContactLink[] = [
@@ -78,25 +80,33 @@ export const jobs: Job[] = [
   },
 ];
 
-/** Where the full recommendations live; each quote's name links here. */
+/** Where the full recommendations live; the names on LinkedIn quotes link here. */
 export const RECOMMENDATIONS_URL = 'https://www.linkedin.com/in/alisabondar/details/recommendations/';
 
 export const testimonials: Testimonial[] = [
   {
     quote: 'Alisa is proactive and never shies away from hard problems.',
     attribution: 'Billy, Senior Engineer',
+    onLinkedIn: true,
   },
   {
     quote: '... always seeking to understand the business ‘why’ and exercising real problem solving skills.',
     attribution: 'Katya, Senior Product Manager',
+    onLinkedIn: true,
   },
   {
     quote: 'Alisa is an incredibly reliable engineer and dedicated to finding the right solution.',
     attribution: 'Katelyn, Fellow SWE',
+    onLinkedIn: true,
   },
   {
     quote: '... I watched her grow into a confident and independent engineer ...',
     attribution: 'Justin, Senior Engineer & Mentor',
+    onLinkedIn: true,
+  },
+  {
+    quote: 'She is one of the pillars of the team.',
+    attribution: 'Former Healthcare Manager',
   },
 ];
 
