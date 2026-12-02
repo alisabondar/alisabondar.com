@@ -121,16 +121,16 @@ export function Home({ contributionYears }: HomeProps) {
                 className="transition-opacity duration-500 ease-out"
                 style={{ opacity: heroOpacity, visibility: heroOpacity <= 0 ? 'hidden' : 'visible' }}
               >
-                <div className={styles.headshot}>
+                <div className={styles.headshot} data-icon-clear>
                   <Polaroid variant="portrait" title="Alisa Bondar" image="/headshot.jpg" showCaption={false} />
                 </div>
-                <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground mb-4">
+                <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground mb-4" data-icon-clear>
                   Hi, I&apos;m Alisa.
                 </h1>
-                <p className={styles.tagline}>
+                <p className={styles.tagline} data-icon-clear>
                   I went from the operating room to shipping LLM-powered products.
                 </p>
-                <p className={styles.obsession}>
+                <p className={styles.obsession} data-icon-clear>
                   Currently obsessed with{' '}
                   <span className={`${styles.hobby} ${hobby ? styles.hobbyVisible : ''}`}>
                     {/* Non-breaking space keeps the line's height before the client picks a hobby. */}
@@ -139,6 +139,7 @@ export function Home({ contributionYears }: HomeProps) {
                 </p>
                 <div className="flex justify-center mt-6 sm:mt-8">
                   <svg
+                    data-icon-clear
                     className="w-5 h-5 sm:w-6 sm:h-6 text-foreground/80 animate-bounce"
                     fill="none"
                     stroke="currentColor"

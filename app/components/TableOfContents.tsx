@@ -64,7 +64,7 @@ export const TableOfContents = () => {
 
   return (
     <nav className={`${styles.nav} await-background`} aria-label="Sections">
-      <ul className={styles.list}>
+      <ul className={styles.list} data-icon-clear="fixed">
         {SECTIONS.map((section) => {
           const isActive = activeSection === section.id;
           return (

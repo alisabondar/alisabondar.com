@@ -4,12 +4,14 @@ import { memo, useRef, useState, useCallback, useEffect } from 'react';
 import Image from 'next/image';
 import { icons } from '../constants';
 import { usePrefersReducedMotion } from '../utils/usePrefersReducedMotion';
+import { clearIcons } from '../utils/iconClearance';
 import styles from './AnimatedBackground.module.css';
 
 /**
  * Depth parallax: over the whole page, the paper drifts up by PAPER_SHIFT_VH and the icons (nearer the
- * reader) by ICONS_SHIFT_VH, both much slower than the content, so the page reads as layers. Each layer is
- * centered on its travel (+half at the top, -half at the bottom) and the paper is oversized to cover it.
+ * reader) by ICONS_SHIFT_VH, both much slower than the content, so the page reads as layers. Both start at
+ * rest at the top of the page, so the hero shows the icons exactly where constants/icons.ts places them, and
+ * the paper runs PAPER_SHIFT_VH past the bottom of the screen so the drift never shows its edge.
  */
 const PAPER_SHIFT_VH = 6;
 const ICONS_SHIFT_VH = 16;
@@ -48,9 +50,8 @@ export const AnimatedBackground = memo(function AnimatedBackground({ highlighted
     const update = () => {
       rafId = null;
       const t = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      const offset = 0.5 - t;
-      paper.style.transform = `translate3d(0, ${(offset * PAPER_SHIFT_VH).toFixed(3)}vh, 0)`;
-      iconsLayer.style.transform = `translate3d(0, ${(offset * ICONS_SHIFT_VH).toFixed(3)}vh, 0)`;
+      paper.style.transform = `translate3d(0, ${(-t * PAPER_SHIFT_VH).toFixed(3)}vh, 0)`;
+      iconsLayer.style.transform = `translate3d(0, ${(-t * ICONS_SHIFT_VH).toFixed(3)}vh, 0)`;
     };
     const schedule = () => {
       if (rafId === null) rafId = requestAnimationFrame(update);
@@ -70,6 +71,34 @@ export const AnimatedBackground = memo(function AnimatedBackground({ highlighted
       window.removeEventListener('resize', handleResize);
     };
   }, [reducedMotion]);
+
+  // Nudge icons off the foreground content (see utils/iconClearance.ts): after layout, when fonts land, and
+  // whenever the screen or a marked element changes size (e.g. the hero's hobby line filling in).
+  useEffect(() => {
+    const layer = iconsRef.current;
+    if (!layer) return;
+    // A timeout, not requestAnimationFrame: it batches bursts of resize events just as well, and still runs
+    // in a background tab, so the icons are already placed when the reader switches to it.
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const run = () => {
+      timer = null;
+      clearIcons(Array.from(layer.querySelectorAll<HTMLElement>('[data-icon]')));
+    };
+    const schedule = () => {
+      if (timer === null) timer = setTimeout(run, 0);
+    };
+
+    const observer = new ResizeObserver(schedule);
+    document.querySelectorAll('[data-icon-clear]').forEach((el) => observer.observe(el));
+    window.addEventListener('resize', schedule);
+    document.fonts?.ready.then(schedule);
+    schedule();
+    return () => {
+      if (timer !== null) clearTimeout(timer);
+      observer.disconnect();
+      window.removeEventListener('resize', schedule);
+    };
+  }, []);
 
   useEffect(() => {
     const check = () => setIsDesktop(typeof window !== 'undefined' && window.innerWidth >= 641);
@@ -110,6 +139,7 @@ export const AnimatedBackground = memo(function AnimatedBackground({ highlighted
             return (
               <div
                 key={index}
+                data-icon
                 className={`${styles.icon} ${animationClass} ${icon.src === highlightedIcon ? styles.iconHighlighted : ''}`}
                 style={{
                   left: `${icon.x}%`,

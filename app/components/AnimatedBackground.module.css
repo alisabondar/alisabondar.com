@@ -1,8 +1,8 @@
-/* Moved as one piece by the parallax (AnimatedBackground.tsx). Oversized by half the parallax travel
-   (PAPER_SHIFT_VH / 2) at top and bottom. */
+/* Moved as one piece by the parallax (AnimatedBackground.tsx). It only drifts up, so it runs PAPER_SHIFT_VH
+   past the bottom of the screen. */
 .paperLayer {
   position: absolute;
-  inset: -3vh 0;
+  inset: 0 0 -6vh;
   will-change: transform;
 }
 

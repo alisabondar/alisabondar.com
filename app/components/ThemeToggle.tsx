@@ -59,7 +59,14 @@ export function ThemeToggle() {
   const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
 
   return (
-    <button type="button" className={`${styles.toggle} await-background`} onClick={toggle} aria-label={label} title={label}>
+    <button
+      type="button"
+      className={`${styles.toggle} await-background`}
+      onClick={toggle}
+      aria-label={label}
+      title={label}
+      data-icon-clear="fixed"
+    >
       {theme === null ? null : theme === 'dark' ? (
         // Lucide "sun"
         <svg viewBox="0 0 24 24" aria-hidden>
