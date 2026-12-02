@@ -4,7 +4,14 @@
 
 .card {
   perspective: 1400px;
-  cursor: pointer;
+}
+
+/* A tap flips the card, so touch screens get the hand. A mouse flips it by hovering and a click does nothing,
+   so it keeps the arrow the whole time; the hand appears only on the links on the back. */
+@media (hover: none) {
+  .card {
+    cursor: pointer;
+  }
 }
 
 .card:focus-visible {
@@ -52,7 +59,6 @@
   background: var(--print-stock);
   box-shadow: var(--print-shadow);
   border-radius: 2px;
-  cursor: default;
   text-align: left;
 }
 
