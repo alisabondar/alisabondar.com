@@ -25,16 +25,38 @@ async function loadGoogleFont(family: string, weight: number, text: string) {
 
 const NAME = 'Alisa Bondar';
 const ROLE = 'Software Engineer';
+const TAGLINE = 'From the operating room to shipping LLM-powered products.';
 const DOMAIN = 'alisabondar.com';
+const PROJECTS = 'PulseInkloom';
 
+/** Clear tape across the top of a print, like the hero headshot and the Journey photos. */
+const tape = (style: Record<string, string | number>) => (
+  <div
+    style={{
+      position: 'absolute',
+      width: 110,
+      height: 30,
+      background: 'rgba(255, 255, 255, 0.55)',
+      boxShadow: '0 1px 2px rgba(0,0,0,0.18)',
+      ...style,
+    }}
+  />
+);
+
+/**
+ * The 1200×630 card LinkedIn, Slack and iMessage show for a link to the site. It's often shown at ~500px wide,
+ * so everything that has to be read is large: the name, the role, and the one-line story. The headshot print
+ * makes it recognizably her; Pulse (healthcare) and Inkloom (live) stand in for the projects.
+ */
 export default async function OpengraphImage() {
-  const [paper, inkloom, florascape, playfair, garamond, playball] = await Promise.all([
+  const [paper, headshot, pulse, inkloom, playfair, garamond, playball] = await Promise.all([
     asset('og-paper.jpg'),
+    asset('og-headshot.jpg'),
+    asset('og-pulse.jpg'),
     asset('og-inkloom.jpg'),
-    asset('og-florascape.jpg'),
     loadGoogleFont('Playfair+Display', 700, NAME + ROLE),
-    loadGoogleFont('EB+Garamond', 500, DOMAIN),
-    loadGoogleFont('Playball', 400, 'FlorascapeInkloom'),
+    loadGoogleFont('EB+Garamond', 500, TAGLINE + DOMAIN),
+    loadGoogleFont('Playball', 400, PROJECTS),
   ]);
 
   const fonts = [
@@ -43,20 +65,21 @@ export default async function OpengraphImage() {
     ...(playball ? [{ name: 'Playball', data: playball, weight: 400 as const }] : []),
   ];
 
-  const polaroid = (src: string, caption: string, style: Record<string, string | number>) => (
+  /** A wide-format instant print of a project screenshot, captioned by hand. */
+  const projectPrint = (src: string, caption: string, style: Record<string, string | number>) => (
     <div
       style={{
         position: 'absolute',
         display: 'flex',
         flexDirection: 'column',
-        background: 'white',
-        padding: '14px 14px 0',
-        boxShadow: '0 18px 40px rgba(0,0,0,0.25)',
+        background: '#fdfbf6',
+        padding: '12px 12px 0',
+        boxShadow: '0 16px 34px rgba(0,0,0,0.24)',
         ...style,
       }}
     >
-      <img src={src} width={280} height={168} alt="" style={{ objectFit: 'cover' }} />
-      <div style={{ display: 'flex', justifyContent: 'center', padding: '10px 0 14px', fontFamily: 'Playball', fontSize: 30 }}>
+      <img src={src} width={268} height={168} alt="" style={{ objectFit: 'cover', objectPosition: 'top' }} />
+      <div style={{ display: 'flex', justifyContent: 'center', padding: '6px 0 10px', fontFamily: 'Playball', fontSize: 30, color: '#1d1b19' }}>
         {caption}
       </div>
     </div>
@@ -67,39 +90,57 @@ export default async function OpengraphImage() {
       <div style={{ width: '100%', height: '100%', display: 'flex', position: 'relative', fontFamily: 'Playfair Display' }}>
         <img src={paper} width={1200} height={630} alt="" style={{ position: 'absolute', inset: 0 }} />
 
-        {polaroid(florascape, 'Florascape', { right: 300, top: 90, transform: 'rotate(-6deg)' })}
-        {polaroid(inkloom, 'Inkloom', { right: 70, top: 250, transform: 'rotate(5deg)' })}
-
+        {/* The story, on a cream note pinned under the headshot. */}
         <div
           style={{
             position: 'absolute',
-            left: 64,
-            top: 150,
-            width: 470,
+            left: 250,
+            top: 142,
+            width: 540,
             display: 'flex',
             flexDirection: 'column',
-            padding: '44px 44px 40px',
-            background: 'rgba(255, 253, 248, 0.94)',
+            padding: '42px 44px 38px 118px',
+            background: 'rgba(255, 253, 248, 0.96)',
             boxShadow: '0 18px 40px rgba(0,0,0,0.18)',
             transform: 'rotate(-1.5deg)',
           }}
         >
+          <div style={{ fontSize: 76, fontWeight: 700, letterSpacing: '-0.05em', color: '#111', lineHeight: 0.95 }}>{NAME}</div>
+          <div style={{ marginTop: 16, fontSize: 34, fontWeight: 700, letterSpacing: '-0.03em', color: 'rgb(214 96 88)' }}>{ROLE}</div>
           <div
             style={{
-              position: 'absolute',
-              top: -16,
-              left: 170,
-              width: 130,
-              height: 34,
-              background: 'rgba(246, 132, 124, 0.55)',
-              transform: 'rotate(-3deg)',
+              marginTop: 20,
+              fontSize: 27,
+              lineHeight: 1.25,
+              color: 'rgba(0,0,0,0.78)',
+              fontFamily: 'EB Garamond',
             }}
-          />
-          <div style={{ fontSize: 80, fontWeight: 700, letterSpacing: '-0.05em', color: '#000', lineHeight: 0.95 }}>{NAME}</div>
-          <div style={{ marginTop: 22, fontSize: 36, fontWeight: 700, letterSpacing: '-0.03em', color: 'rgb(226 104 96)' }}>
-            {ROLE}
+          >
+            {TAGLINE}
           </div>
-          <div style={{ marginTop: 30, fontSize: 24, color: 'rgba(0,0,0,0.55)', letterSpacing: '-0.01em', fontFamily: 'EB Garamond' }}>{DOMAIN}</div>
+          <div style={{ marginTop: 18, fontSize: 22, color: 'rgba(0,0,0,0.5)', fontFamily: 'EB Garamond' }}>{DOMAIN}</div>
+        </div>
+
+        {/* Project prints lie on top of the note's right edge. */}
+        {projectPrint(pulse, 'Pulse', { right: 62, top: 58, transform: 'rotate(4deg)' })}
+        {projectPrint(inkloom, 'Inkloom', { right: 150, top: 318, transform: 'rotate(-5deg)' })}
+
+        {/* The headshot: a square instant print with a blank strip, taped down over the note's corner. */}
+        <div
+          style={{
+            position: 'absolute',
+            left: 62,
+            top: 92,
+            display: 'flex',
+            flexDirection: 'column',
+            background: '#fdfbf6',
+            padding: '14px 14px 52px',
+            boxShadow: '0 18px 36px rgba(0,0,0,0.28)',
+            transform: 'rotate(-5deg)',
+          }}
+        >
+          <img src={headshot} width={248} height={248} alt="" style={{ objectFit: 'cover' }} />
+          {tape({ top: -14, left: 82, transform: 'rotate(3deg)' })}
         </div>
       </div>
     ),
