@@ -6,6 +6,7 @@ import "./globals.css";
 import { TableOfContents } from "./components/TableOfContents";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { contactLinks } from "./data/career";
+import { SITE_URL } from "./constants";
 
 // Each font is exposed as a role-named CSS variable (--font-heading, --font-body, --font-handwriting).
 const headingFont = Playfair_Display({
@@ -24,7 +25,6 @@ const handwritingFont = Playball({
   subsets: ["latin"],
 });
 
-const SITE_URL = "https://alisabondar.com";
 const BACKGROUND_SRC = "/collage-paper-bg-v2.webp";
 
 /**

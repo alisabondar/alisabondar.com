@@ -3,6 +3,9 @@ export { icons } from './icons';
 
 import type { Section } from '../types';
 
+/** The site's public address: metadata, structured data, robots.txt and the sitemap. */
+export const SITE_URL = 'https://alisabondar.com';
+
 /** Page / scroll (hero crossfade) */
 export const JOURNEY_SHOW_START = 0.08;
 export const CROSSFADE_END = 0.22;

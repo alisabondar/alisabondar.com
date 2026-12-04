@@ -11,7 +11,7 @@ My personal site: a scrapbook-style, scroll-driven walk through how I got from t
 - **Next.js 16** (App Router) + **React 19** + **TypeScript**
 - **Tailwind CSS 4** and CSS Modules
 - **GitHub GraphQL API** for the contribution graph, revalidated daily (ISR)
-- `next/og` for the generated social preview card
+- A static 1200×630 social preview card (`app/opengraph-image.jpg`)
 - **Bun** for installs and scripts
 - Deployed on **Vercel**, with Vercel Analytics
 
@@ -69,7 +69,8 @@ app/
   data/                 content: timeline.ts, projects.ts, career.ts, contribution snapshots
   lib/                  server-only data loaders
   utils/                scroll timeline math and hooks
-  opengraph-image.tsx   generated 1200×630 preview card
+  opengraph-image.jpg   1200×630 preview card (static JPEG; its next/og source, opengraph-image.tsx, is in git history)
+  icon.png, apple-icon.png, robots.ts, sitemap.ts
 ```
 
 Content lives in `app/data/`, so updating the site usually means editing one of those files.
