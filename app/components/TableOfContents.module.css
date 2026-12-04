@@ -76,12 +76,18 @@
   color: rgb(var(--nav-active));
 }
 
-/* A soft halo in the page color keeps the labels readable where they cross the collage's photos. */
+/* A halo in the page color keeps the labels readable where they cross the collage's photos. The tight layers
+   stack into a near-solid paper edge, so the deep coral still reads where a label lands on a dark print. */
 .label {
   position: relative;
   z-index: 10;
   text-shadow:
+    0 0 1px var(--background),
+    0 0 1px var(--background),
     0 0 2px var(--background),
+    0 0 2px var(--background),
+    0 0 3px var(--background),
+    0 0 4px var(--background),
     0 0 8px var(--background),
     0 0 14px var(--background);
 }
