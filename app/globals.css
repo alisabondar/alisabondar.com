@@ -90,7 +90,8 @@ body {
   letter-spacing: -0.05em;
 }
 
-/* Content waits for the paper background (see the gate script in layout.tsx), then fades in. */
+/* Decorative layers (the floating icons) and the theme toggle, whose icon only renders after hydration, wait
+   for the paper background (see the gate script in layout.tsx), then fade in. The content never waits. */
 .await-background {
   transition: opacity 0.6s ease-out;
 }

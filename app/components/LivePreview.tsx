@@ -80,8 +80,10 @@ export function LivePreview({ url, title, poster }: LivePreviewProps) {
           alt={`Screenshot of ${title}`}
           fill
           sizes="(max-width: 640px) 320px, 480px"
-          // Eager: a lazy poster shows an empty white frame when the reader jumps straight to Projects.
+          // Eager: a lazy poster shows an empty white frame when the reader jumps straight to Projects. Low
+          // priority keeps it out of the head preloads, where it competed with the hero headshot.
           loading="eager"
+          fetchPriority="low"
           className={`${styles.poster} ${mounted && loaded ? styles.posterHidden : ''}`}
         />
       ) : null}

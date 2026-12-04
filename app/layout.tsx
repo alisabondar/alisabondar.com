@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, EB_Garamond, Playball } from "next/font/google";
+import { preload } from "react-dom";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import { TableOfContents } from "./components/TableOfContents";
@@ -81,6 +82,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // One preload hint for the paper background. (A <link rel="preload"> written into <head> was emitted twice.)
+  preload(BACKGROUND_SRC, { as: "image", fetchPriority: "high" });
+
   return (
     // suppressHydrationWarning: the gate script sets data attributes on <html> before React hydrates.
     <html
@@ -89,7 +93,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="preload" as="image" href={BACKGROUND_SRC} fetchPriority="high" />
         <script dangerouslySetInnerHTML={{ __html: backgroundGateScript }} />
       </head>
       <body className="font-sans antialiased">

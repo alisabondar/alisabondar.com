@@ -107,7 +107,9 @@ export function Home({ contributionYears }: HomeProps) {
       {/* The icon only lights up alongside the hero's hobby line; once the hero scrolls away it rejoins the
           rest of the background so it doesn't compete with the content. */}
       <AnimatedBackground highlightedIcon={heroOpacity > 0 ? hobby?.icon : undefined} />
-      <main className="await-background relative z-20">
+      {/* Not held back for the paper background (only the decorative icons are): the content, and the hero
+          headshot that is the page's largest paint, show on first paint over the paper-colored page. */}
+      <main className="relative z-20">
         {/* The Journey layer is pinned (sticky) for exactly the length of this track: the hero plus the Journey
             spacer. When the track ends it's released natively and Projects follows directly behind it. */}
         <div className={styles.pinnedTrack}>
@@ -122,7 +124,15 @@ export function Home({ contributionYears }: HomeProps) {
                 style={{ opacity: heroOpacity, visibility: heroOpacity <= 0 ? 'hidden' : 'visible' }}
               >
                 <div className={styles.headshot} data-icon-clear>
-                  <Polaroid variant="portrait" title="Alisa Bondar" image="/headshot.jpg" showCaption={false} />
+                  {/* The print is scaled to 0.72 (Home.module.css .headshot), so its photo shows about 155px wide. */}
+                  <Polaroid
+                    variant="portrait"
+                    title="Alisa Bondar"
+                    image="/headshot.jpg"
+                    showCaption={false}
+                    fetchPriority="high"
+                    sizes="160px"
+                  />
                 </div>
                 <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground mb-4" data-icon-clear>
                   Hi, I&apos;m Alisa.

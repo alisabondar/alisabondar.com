@@ -25,6 +25,10 @@ export interface PolaroidProps {
   /** Dog-ear the bottom-right corner, hinting that the print can be turned over. */
   cornerFold?: boolean;
   enableMouseTilt?: boolean;
+  /** Passed to the photo's <img>: "high" for the hero headshot, the page's largest paint. */
+  fetchPriority?: 'high' | 'low' | 'auto';
+  /** The photo's rendered width, so the browser picks a small enough file (e.g. the scaled-down hero print). */
+  sizes?: string;
 }
 
 // Memoized: Journey re-renders on every scroll frame, but a card's own props never change.
@@ -39,6 +43,8 @@ export const Polaroid = memo(function Polaroid({
   tape = 'clear',
   cornerFold = false,
   enableMouseTilt = false,
+  fetchPriority,
+  sizes,
 }: PolaroidProps) {
   const isProject = variant === 'project';
   const { ref: tiltRef, style: tiltStyle } = useTilt(enableMouseTilt);
@@ -60,9 +66,11 @@ export const Polaroid = memo(function Polaroid({
                   alt={title}
                   width={isProject ? 480 : 304}
                   height={isProject ? 300 : 304}
+                  sizes={sizes}
                   className={styles.photoImage}
                   // Journey prints fly into a sticky parallax and would pop in gray if lazy-loaded.
                   loading={isProject ? 'lazy' : 'eager'}
+                  fetchPriority={fetchPriority}
                 />
               ) : null}
             </div>
