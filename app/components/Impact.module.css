@@ -613,7 +613,33 @@
   transform: scale(1.25);
 }
 
+/* Pause/play for the auto-rotation: the same 24px target as a dot, with a small glyph in the dots' color. */
+.testimonialPause {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: 0.25rem;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background: none;
+  color: rgb(var(--ink) / 0.45);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.testimonialPause:hover {
+  color: rgb(var(--ink) / 0.6);
+}
+
+.testimonialPause svg {
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
 .testimonialDot:focus-visible,
+.testimonialPause:focus-visible,
 .contactLink:focus-visible {
   outline: 2px solid rgb(var(--coral-ink));
   outline-offset: 3px;

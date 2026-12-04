@@ -179,8 +179,8 @@
  * Dog-eared corner: a cue that the print turns over. It's the top-right corner because the bottom corners
  * sit under the next card in the overlapping stack. The print's corner is cut away and a folded flap (the
  * paper's back side, a shade darker) lies in its place. Clipping would also cut off the print's box-shadow,
- * so foldable prints cast a drop-shadow from the wrapper instead, which follows the clipped shape. Every few
- * seconds the corner lifts a little further, to catch the eye.
+ * so foldable prints cast a drop-shadow from the wrapper instead, which follows the clipped shape. Twice, once
+ * the print is in view (data-peek, set in Polaroid.tsx), the corner lifts a little further to catch the eye.
  */
 @property --fold {
   syntax: '<length>';
@@ -191,7 +191,12 @@
 .foldable {
   --fold: 30px;
   filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.2)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.1));
-  animation: foldPeek 5s ease-in-out 1.5s infinite;
+  animation: foldPeek 5s ease-in-out 1.5s 2;
+  animation-play-state: paused;
+}
+
+.foldable[data-peek] {
+  animation-play-state: running;
 }
 
 .foldable .polaroid {

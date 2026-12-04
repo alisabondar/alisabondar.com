@@ -9,13 +9,14 @@ const ROTATE_MS = 5200;
 
 export function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
 
-  // Auto-rotation pauses while the reader is pointing at or tabbed into the carousel,
-  // and is off entirely for reduced-motion users (they can still use the dots).
-  const isRotating = !isHovered && !hasFocus && !reducedMotion;
+  // Auto-rotation stops when the reader presses pause, pauses while they're pointing at or tabbed into the
+  // carousel, and is off entirely for reduced-motion users (they can still use the dots).
+  const isRotating = !isPaused && !isHovered && !hasFocus && !reducedMotion;
 
   useEffect(() => {
     if (!isRotating) return;
@@ -67,6 +68,24 @@ export function Testimonials() {
             onClick={() => setActiveIndex(index)}
           />
         ))}
+        {reducedMotion ? null : (
+          <button
+            type="button"
+            className={styles.testimonialPause}
+            aria-label={isPaused ? 'Play testimonials' : 'Pause testimonials'}
+            onClick={() => setIsPaused((paused) => !paused)}
+          >
+            {isPaused ? (
+              <svg viewBox="0 0 10 10" aria-hidden>
+                <path d="M2 1l7 4-7 4z" fill="currentColor" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 10 10" aria-hidden>
+                <path d="M2 1h2v8H2zM6 1h2v8H6z" fill="currentColor" />
+              </svg>
+            )}
+          </button>
+        )}
       </div>
     </section>
   );

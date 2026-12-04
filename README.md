@@ -56,7 +56,8 @@ Follows the OS setting until the reader picks one with the toggle (top right), w
 
 - Honors `prefers-reduced-motion`: decorative loops, smooth scrolling, the signature draw-on, the stat count-up, and testimonial auto-rotation are all disabled.
 - Content faded out by scroll stays in the accessibility tree and tab order. Focusing it scrolls it into view.
-- The testimonial carousel pauses on hover/focus and has keyboard-operable controls.
+- The testimonial carousel has a pause button, pauses on hover/focus, and has keyboard-operable controls.
+- Nothing loops forever: the floating icons drift three times, the scroll arrow and the project cards' corner peek run a couple of times, and the signature draws once each time it comes into view.
 - The contribution graph has a text summary for screen readers.
 
 ## Project layout

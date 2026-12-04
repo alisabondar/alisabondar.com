@@ -164,25 +164,26 @@
   animation: iconFadeIn 1.2s ease-out forwards;
 }
 
+/* Each icon drifts three times (about half a minute), then rests where it started, so the page settles. */
 @media (min-width: 641px) {
   .icon {
     animation: iconFadeIn 0.2s ease-out forwards;
   }
 
   .iconFloat1 {
-    animation: iconFadeIn 0.2s ease-out forwards, float 9s ease-in-out 0.2s infinite;
+    animation: iconFadeIn 0.2s ease-out forwards, float 9s ease-in-out 0.2s 3;
   }
 
   .iconFloat2 {
-    animation: iconFadeIn 0.2s ease-out forwards, float2 8s ease-in-out 0.2s infinite;
+    animation: iconFadeIn 0.2s ease-out forwards, float2 8s ease-in-out 0.2s 3;
   }
 
   .iconFloat3 {
-    animation: iconFadeIn 0.2s ease-out forwards, float3 10s ease-in-out 0.2s infinite;
+    animation: iconFadeIn 0.2s ease-out forwards, float3 10s ease-in-out 0.2s 3;
   }
 
   .iconFloat4 {
-    animation: iconFadeIn 0.2s ease-out forwards, float4 9.5s ease-in-out 0.2s infinite;
+    animation: iconFadeIn 0.2s ease-out forwards, float4 9.5s ease-in-out 0.2s 3;
   }
 }
 
@@ -203,19 +204,19 @@
 }
 
 .iconFloat1 {
-  animation: iconFadeIn 1.2s ease-out forwards, float 9s ease-in-out 1.2s infinite;
+  animation: iconFadeIn 1.2s ease-out forwards, float 9s ease-in-out 1.2s 3;
 }
 
 .iconFloat2 {
-  animation: iconFadeIn 1.2s ease-out forwards, float2 8s ease-in-out 1.2s infinite;
+  animation: iconFadeIn 1.2s ease-out forwards, float2 8s ease-in-out 1.2s 3;
 }
 
 .iconFloat3 {
-  animation: iconFadeIn 1.2s ease-out forwards, float3 10s ease-in-out 2.5s infinite;
+  animation: iconFadeIn 1.2s ease-out forwards, float3 10s ease-in-out 2.5s 3;
 }
 
 .iconFloat4 {
-  animation: iconFadeIn 1.2s ease-out forwards, float4 9.5s ease-in-out 0.8s infinite;
+  animation: iconFadeIn 1.2s ease-out forwards, float4 9.5s ease-in-out 0.8s 3;
 }
 
 /* The icon for the hobby named in the hero: stronger, larger, and tinted with the accent color. */

@@ -41,7 +41,6 @@ export const Impact = memo(function Impact({ contributionYears }: ImpactProps) {
   const [headerOpacities, setHeaderOpacities] = useState<number[]>(() => Array(jobs.length).fill(1));
   const [lastJobOpacity, setLastJobOpacity] = useState(1);
   const signatureRef = useRef<SVGSVGElement>(null);
-  const animationIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const animationTimeoutsRef = useRef<NodeJS.Timeout[]>([]);
 
   // Fades by where the section is on screen (like Projects), so it follows Projects at any layout.
@@ -146,17 +145,11 @@ export const Impact = memo(function Impact({ contributionYears }: ImpactProps) {
       path.style.strokeDashoffset = `${pathLengths[index]}`;
     });
 
+    // Drawn once each time it comes into view (not on a loop, so the sign-off settles while it's read).
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (animationIntervalRef.current) {
-            clearInterval(animationIntervalRef.current);
-            animationIntervalRef.current = null;
-          }
-          if (entry.isIntersecting) {
-            resetAndAnimate();
-            animationIntervalRef.current = setInterval(resetAndAnimate, 5000);
-          }
+          if (entry.isIntersecting) resetAndAnimate();
         });
       },
       { threshold: 0.1 }
@@ -166,9 +159,6 @@ export const Impact = memo(function Impact({ contributionYears }: ImpactProps) {
 
     return () => {
       observer.disconnect();
-      if (animationIntervalRef.current) {
-        clearInterval(animationIntervalRef.current);
-      }
       animationTimeoutsRef.current.forEach(timeout => clearTimeout(timeout));
       animationTimeoutsRef.current = [];
     };

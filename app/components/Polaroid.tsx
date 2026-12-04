@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, type ReactNode } from 'react';
+import { memo, useEffect, useRef, type ReactNode } from 'react';
 import Image from 'next/image';
 import { useTilt } from '../utils/useTilt';
 import { LivePreview } from './LivePreview';
@@ -51,11 +51,28 @@ export const Polaroid = memo(function Polaroid({
 }: PolaroidProps) {
   const isProject = variant === 'project';
   const { ref: tiltRef, style: tiltStyle } = useTilt(enableMouseTilt);
+  const foldRef = useRef<HTMLDivElement>(null);
+
+  // The dog-ear's peek (Polaroid.module.css .foldable) starts once the print is mostly in view, so it's seen.
+  useEffect(() => {
+    const el = foldRef.current;
+    if (!cornerFold || !el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        el.dataset.peek = '';
+        observer.disconnect();
+      },
+      { threshold: 0.5 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [cornerFold]);
 
   return (
     <div className={styles.cardOuter}>
       <div ref={tiltRef} className={styles.cardWrapper} style={tiltStyle}>
-        <div className={`${styles.tapedCard} ${cornerFold ? styles.foldable : ''}`}>
+        <div ref={foldRef} className={`${styles.tapedCard} ${cornerFold ? styles.foldable : ''}`}>
           {tape === 'none' ? null : <Tape variant={tape} />}
           <figure className={`${styles.polaroid} ${isProject ? styles.project : styles.portrait}`}>
             <div className={styles.photo}>

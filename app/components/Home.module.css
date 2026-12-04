@@ -58,6 +58,11 @@
   transition: opacity 0.5s ease-out 0.2s;
 }
 
+/* The scroll-down arrow bounces two and a half times, ending at rest, instead of forever. */
+.scrollHint {
+  animation-iteration-count: 2.5;
+}
+
 .hobbyVisible {
   opacity: 1;
 }
