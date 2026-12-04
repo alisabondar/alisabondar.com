@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import styles from './LivePreview.module.css';
 
@@ -8,24 +8,47 @@ import styles from './LivePreview.module.css';
 const FRAME_WIDTH = 1280;
 const FRAME_HEIGHT = 800;
 
+/** Live previews only where there's a mouse and room for them; phones and tablets keep the screenshot. */
+const PREVIEW_QUERY = '(hover: hover) and (pointer: fine) and (min-width: 768px)';
+
+function subscribePreview(onChange: () => void) {
+  const mql = window.matchMedia(PREVIEW_QUERY);
+  mql.addEventListener('change', onChange);
+  return () => mql.removeEventListener('change', onChange);
+}
+
+function useCanPreview() {
+  return useSyncExternalStore(
+    subscribePreview,
+    () => window.matchMedia(PREVIEW_QUERY).matches,
+    () => false
+  );
+}
+
 interface LivePreviewProps {
   url: string;
   title: string;
   /** Static screenshot shown until the live site has loaded (and kept if it never does). */
   poster?: string;
+  /** The reader has pointed at or focused the card; until then only the screenshot shows. */
+  active?: boolean;
 }
 
 /**
  * A miniature, non-interactive view of a deployed project, so the polaroid always shows the latest version.
- * The iframe mounts only while the card is on or near the screen (each one is a whole running app, so they're
- * unloaded again once the reader scrolls well away), and the screenshot stays on top until the site has
- * loaded, so there's never a blank frame.
+ * Each one is a whole running app, so the iframe mounts only on desktop, once the reader has pointed at or
+ * focused the card, and only while the card is on or near the screen (it unloads again once the reader
+ * scrolls well away). The screenshot stays on top until the site has loaded, so there's never a blank frame.
  */
-export function LivePreview({ url, title, poster }: LivePreviewProps) {
+export function LivePreview({ url, title, poster, active = false }: LivePreviewProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
+  const canPreview = useCanPreview();
+  const [near, setNear] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [scale, setScale] = useState(0.35);
+  const mounted = canPreview && active && near;
+  // A new iframe starts unloaded, so the screenshot covers it again until it has loaded.
+  if (!mounted && loaded) setLoaded(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -39,10 +62,7 @@ export function LivePreview({ url, title, poster }: LivePreviewProps) {
     let visible: IntersectionObserver | null = null;
     if (!saveData) {
       visible = new IntersectionObserver(
-        ([entry]) => {
-          setMounted(entry.isIntersecting);
-          if (!entry.isIntersecting) setLoaded(false);
-        },
+        ([entry]) => setNear(entry.isIntersecting),
         // Generous margin: load a little before the card arrives, and don't thrash on small scrolls back.
         { rootMargin: '600px 0px' }
       );

@@ -16,6 +16,8 @@ export interface PolaroidProps {
   image?: string;
   /** Show this live URL in the photo area instead of a static image (project cards). */
   liveUrl?: string;
+  /** Load the live URL now (the reader has pointed at or focused the card); until then the image shows. */
+  liveActive?: boolean;
   /** Custom content for the photo area (an illustration), used when there's no image or live URL. */
   photo?: ReactNode;
   year?: string;
@@ -37,6 +39,7 @@ export const Polaroid = memo(function Polaroid({
   title,
   image,
   liveUrl,
+  liveActive = false,
   photo,
   year,
   showCaption = true,
@@ -57,7 +60,7 @@ export const Polaroid = memo(function Polaroid({
           <figure className={`${styles.polaroid} ${isProject ? styles.project : styles.portrait}`}>
             <div className={styles.photo}>
               {liveUrl ? (
-                <LivePreview url={liveUrl} title={title} poster={image} />
+                <LivePreview url={liveUrl} title={title} poster={image} active={liveActive} />
               ) : photo ? (
                 photo
               ) : image ? (

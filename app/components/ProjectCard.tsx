@@ -23,6 +23,9 @@ function ExternalArrow() {
  */
 export function ProjectCard({ project }: { project: Project }) {
   const [flipped, setFlipped] = useState(false);
+  // Pointing at or focusing the card loads its live preview (desktop only; see LivePreview).
+  const [engaged, setEngaged] = useState(false);
+  const engage = () => setEngaged(true);
   const lastPointerType = useRef<string>('');
   const { details } = project;
   const liveUrl = project.livePreview === false ? undefined : project.url;
@@ -30,13 +33,21 @@ export function ProjectCard({ project }: { project: Project }) {
 
   if (!details) {
     return (
-      <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.plainLink}>
+      <a
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.plainLink}
+        onPointerEnter={engage}
+        onFocus={engage}
+      >
         {/* No back side yet, so the name is written on the print. */}
         <Polaroid
           variant="project"
           title={project.title}
           image={project.screenshot}
           liveUrl={liveUrl}
+          liveActive={engaged}
           photo={photo}
           tape="none"
           enableMouseTilt
@@ -53,6 +64,8 @@ export function ProjectCard({ project }: { project: Project }) {
       data-flipped={flipped}
       tabIndex={hasLinks ? undefined : 0}
       aria-label={hasLinks ? undefined : `${project.title}: ${details.status ?? ''} ${details.pitch}`.trim()}
+      onPointerEnter={engage}
+      onFocus={engage}
       onPointerDown={(e) => {
         lastPointerType.current = e.pointerType;
       }}
@@ -70,6 +83,7 @@ export function ProjectCard({ project }: { project: Project }) {
             title={project.title}
             image={project.screenshot}
             liveUrl={liveUrl}
+            liveActive={engaged}
             photo={photo}
             showCaption={false}
             tape="none"

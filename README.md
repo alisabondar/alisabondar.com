@@ -42,7 +42,7 @@ The Journey section's height is computed at render time and applied with a CSS m
 - `Impact` and `Projects` are memoized; Projects only receives its rounded hand-off value, so neither re-renders on every scroll frame.
 - Layout-dependent values (the Journey's end, the page height) are measured on resize, not per frame.
 - No `backdrop-filter` over scrolling content (it re-blurs every frame); panels use an opaque-enough wash instead.
-- Live project previews (each a whole running app in an iframe) unload when their card is far off-screen.
+- Live project previews (each a whole running app in an iframe) load only on desktop, once the reader points at or focuses the card, and unload when their card is far off-screen. Phones and tablets show the screenshot.
 
 ### Depth
 
