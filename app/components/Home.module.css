@@ -3,9 +3,12 @@
   margin-top: -100vh;
 }
 
-/* Containing block for the sticky Journey layer; its end is where the Journey is released. */
+/* Containing block for the sticky Journey layer; its end is where the Journey is released. A column flexbox so
+   the Journey layer, which comes after the hero in the document, can sit first (order: -1 on .pinned). */
 .pinnedTrack {
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
 .journeySpacer {

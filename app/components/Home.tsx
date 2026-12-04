@@ -17,6 +17,7 @@ import {
 } from '../utils/scrollTimeline';
 import { scrollToSection } from '../utils/scrollToSection';
 import { useRandomHobby } from '../utils/useRandomHobby';
+import { timelineItems } from '../data/timeline';
 import { JOURNEY_SHOW_START, CROSSFADE_END, MOBILE_HERO_FADE_SHARE, JOURNEY_EXIT_FADE } from '../constants';
 import { useIsMobile } from '../utils/responsive';
 import styles from './Home.module.css';
@@ -113,7 +114,6 @@ export function Home({ contributionYears }: HomeProps) {
         {/* The Journey layer is pinned (sticky) for exactly the length of this track: the hero plus the Journey
             spacer. When the track ends it's released natively and Projects follows directly behind it. */}
         <div className={styles.pinnedTrack}>
-          <Journey scrollProgress={scrollProgress} isPastJourney={isPastJourney} />
           <section
             id="about"
             className={`relative flex min-h-screen items-center justify-center font-sans z-10 px-4 ${styles.underPinned}`}
@@ -164,7 +164,30 @@ export function Home({ contributionYears }: HomeProps) {
             </div>
           </section>
 
-          <section id="journey" aria-label="Journey" className={`relative z-10 ${styles.journeySpacer}`} style={journeyHeightVars} />
+          {/* After the hero in the document, so the page's H1 comes first; drawn on top of it at the top of the
+              track (CSS order, Journey.module.css .pinned). */}
+          <Journey scrollProgress={scrollProgress} isPastJourney={isPastJourney} />
+
+          <section
+            id="journey"
+            aria-labelledby="journey-heading"
+            className={`relative z-10 ${styles.journeySpacer}`}
+            style={journeyHeightVars}
+          >
+            {/* The cards are drawn on scroll and hidden from assistive tech; this is the same timeline as text,
+                in the server HTML for screen readers and search engines. */}
+            <div className="sr-only">
+              <h2 id="journey-heading">Journey</h2>
+              <ol>
+                {timelineItems.map((item) => (
+                  <li key={`${item.title}-${item.year ?? ''}`}>
+                    {item.title}
+                    {item.year ? ` (${item.year})` : ''}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
         </div>
 
         <Projects handoff={projectsHandoff} />

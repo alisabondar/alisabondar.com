@@ -6,6 +6,8 @@
  * release by a screen); the hero pulls itself up underneath it instead (Home.module.css .underPinned).
  */
 .pinned {
+  /* First in the pinned track, though it follows the hero in the document (see Home.module.css). */
+  order: -1;
   position: sticky;
   top: 0;
   z-index: 40;

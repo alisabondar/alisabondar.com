@@ -139,8 +139,10 @@ export const Journey = ({ scrollProgress }: JourneyProps) => {
   const headerTranslateY = baseStripY * 8;
 
   return (
-    // Pinned with position: sticky inside Home's pinned track; see .pinned in Journey.module.css.
-    <div className={`${styles.journeyViewport} ${styles.pinned}`}>
+    // Pinned with position: sticky inside Home's pinned track; see .pinned in Journey.module.css. Hidden from
+    // assistive tech: the same timeline is in Home's #journey section as a text list (this layer draws only
+    // the cards near the current scroll position, and none before the hero is scrolled past).
+    <div className={`${styles.journeyViewport} ${styles.pinned}`} aria-hidden>
       {heroScrolledPast && (
         <div className="w-full h-full">
         <div
