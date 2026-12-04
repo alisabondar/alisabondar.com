@@ -16,6 +16,9 @@
   /* Light panels laid over the collage (stat cards, contact buttons, tooltips). */
   --wash: 255 255 255;
   color-scheme: light;
+  /* Coral for text and focus rings on the paper. The brand coral (246 132 124) is too light for text there
+     (2.2:1); this deeper shade reads 4.8:1. Dark mode keeps the brand coral (6.4:1 on the dark page). */
+  --coral-ink: 176 72 64;
   /* Playball runs small for its point size; every handwritten element multiplies its font size by this. */
   --handwriting-scale: 1.35;
   /* Faint paper fiber texture, layered over the photo prints and the post-its. */
@@ -45,6 +48,7 @@
   --foreground: #f0ece4;
   --ink: 240 236 228;
   --wash: 34 32 30;
+  --coral-ink: 246 132 124;
   color-scheme: dark;
   --print-stock:
     var(--paper-grain),

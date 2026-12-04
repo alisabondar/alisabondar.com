@@ -15,7 +15,7 @@
 }
 
 .card:focus-visible {
-  outline: 2px solid rgb(246 132 124);
+  outline: 2px solid rgb(var(--coral-ink));
   outline-offset: 6px;
   border-radius: 4px;
 }
@@ -104,7 +104,8 @@
   padding: 0.15rem 0.55rem;
   border-radius: 9999px;
   background: rgb(246 132 124 / 0.16);
-  color: rgb(196 84 76);
+  /* Dark coral: the print stays light paper in both themes, so this reads 5:1 on its back in either. */
+  color: rgb(156 54 48);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -182,7 +183,7 @@
 }
 
 .button:focus-visible {
-  outline: 2px solid rgb(246 132 124);
+  outline: 2px solid rgb(var(--coral-ink));
   outline-offset: 2px;
 }
 

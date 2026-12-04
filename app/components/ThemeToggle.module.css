@@ -24,7 +24,7 @@
 }
 
 .toggle:focus-visible {
-  outline: 2px solid rgb(246 132 124);
+  outline: 2px solid rgb(var(--coral-ink));
   outline-offset: 3px;
 }
 

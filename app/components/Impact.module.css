@@ -444,18 +444,14 @@
 }
 
 .testimonialLink:hover {
-  color: rgb(196 84 76);
+  color: rgb(var(--coral-ink));
   text-decoration: underline solid currentColor;
 }
 
 .testimonialLink:focus-visible {
-  outline: 2px solid rgb(246 132 124);
+  outline: 2px solid rgb(var(--coral-ink));
   outline-offset: 3px;
   border-radius: 2px;
-}
-
-:global(:root[data-theme='dark']) .testimonialLink:hover {
-  color: rgb(246 132 124);
 }
 
 .contactLinks {
@@ -603,21 +599,22 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 9999px;
-  background: rgb(var(--ink) / 0.18);
+  /* At least 3:1 against the card in both themes, like the active dot. */
+  background: rgb(var(--ink) / 0.45);
   transition: background 0.3s, transform 0.3s;
 }
 
 .testimonialDot:hover::before {
-  background: rgb(var(--ink) / 0.4);
+  background: rgb(var(--ink) / 0.6);
 }
 
 .testimonialDotActive::before {
-  background: rgb(246 132 124);
+  background: rgb(var(--coral-ink));
   transform: scale(1.25);
 }
 
 .testimonialDot:focus-visible,
 .contactLink:focus-visible {
-  outline: 2px solid rgb(246 132 124);
+  outline: 2px solid rgb(var(--coral-ink));
   outline-offset: 3px;
 }

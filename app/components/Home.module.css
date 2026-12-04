@@ -52,7 +52,8 @@
 .hobby {
   font-family: var(--font-handwriting), cursive, sans-serif;
   font-size: calc(1.15em * var(--handwriting-scale, 1));
-  color: rgb(226 104 96);
+  /* Deeper on the paper for contrast (4.8:1); the original coral reads fine on the dark page (4.8:1). */
+  color: rgb(var(--coral-ink));
   opacity: 0;
   transition: opacity 0.5s ease-out 0.2s;
 }
@@ -69,4 +70,8 @@
   .obsession {
     font-size: 1.05rem;
   }
+}
+
+:global(:root[data-theme='dark']) .hobby {
+  color: rgb(226 104 96);
 }
