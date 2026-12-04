@@ -120,6 +120,8 @@ export const GitHubActivityGraph = memo(function GitHubActivityGraph({ years }: 
   const [tooltipPosition, setTooltipPosition] = useState<{ x: number; y: number } | null>(null);
   const hoveredCellRef = useRef<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  // Narrow screens scroll the grid sideways; it's then a keyboard stop of its own, so arrow keys can scroll it.
+  const [isScrollable, setIsScrollable] = useState(false);
 
   const year = selectedYear;
   const { calendar, contributionMap, totalContributions, monthPositions } = useMemo(
@@ -132,6 +134,14 @@ export const GitHubActivityGraph = memo(function GitHubActivityGraph({ years }: 
     const el = scrollRef.current;
     if (el) el.scrollLeft = selectedYear === null ? el.scrollWidth : 0;
   }, [selectedYear]);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(() => setIsScrollable(el.scrollWidth > el.clientWidth));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const handleCellMouseEnter = (e: React.MouseEvent<HTMLDivElement>, date: string) => {
     setHoveredDate(date);
@@ -158,7 +168,7 @@ export const GitHubActivityGraph = memo(function GitHubActivityGraph({ years }: 
             <button
               onClick={() => setSelectedYear(null)}
               className={`${styles.yearButton} ${selectedYear === null ? styles.yearButtonActive : styles.yearButtonInactive}`}
-              aria-label="View latest 12 months contributions"
+              aria-label="12M: view the latest 12 months of contributions"
               aria-pressed={selectedYear === null}
             >
               <span className={styles.yearLabel}>12M</span>
@@ -196,7 +206,13 @@ export const GitHubActivityGraph = memo(function GitHubActivityGraph({ years }: 
             </h3>
           </div>
 
-          <div ref={scrollRef} className={styles.calendarScroll}>
+          <div
+            ref={scrollRef}
+            className={styles.calendarScroll}
+            tabIndex={isScrollable ? 0 : undefined}
+            role={isScrollable ? 'region' : undefined}
+            aria-label={isScrollable ? 'Contribution calendar (scrolls sideways)' : undefined}
+          >
             <div
               className={styles.calendarInner}
               role="img"
@@ -259,6 +275,7 @@ export const GitHubActivityGraph = memo(function GitHubActivityGraph({ years }: 
             <div className={styles.mobileYearButtons}>
               <button
                 onClick={() => setSelectedYear(null)}
+                aria-label="12M: latest 12 months"
                 aria-pressed={selectedYear === null}
                 className={`${styles.mobileYearButton} ${selectedYear === null ? styles.mobileYearButtonActive : ''}`}
               >
