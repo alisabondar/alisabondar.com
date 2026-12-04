@@ -101,9 +101,13 @@ export default function RootLayout({
           // Static data; escaping "<" still guards against a "</script>" ever ending up in it.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
         />
-        {children}
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        {/* Fixed on screen, but first in the document, so keyboard users reach them before the content. */}
         <TableOfContents />
         <ThemeToggle />
+        {children}
         <Analytics />
       </body>
     </html>

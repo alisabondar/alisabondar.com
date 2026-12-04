@@ -104,6 +104,27 @@ html[data-bg-pending] .await-background {
   opacity: 0 !important;
 }
 
+/* Skip link (layout.tsx): off screen until it has keyboard focus, then a paper tab in the top-left corner. */
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 70;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  background: rgb(var(--wash));
+  color: rgb(var(--ink));
+  font-weight: 600;
+  box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.35);
+  transform: translateY(calc(-100% - 1.5rem));
+}
+
+.skip-link:focus {
+  transform: none;
+  outline: 2px solid rgb(var(--coral-ink));
+  outline-offset: 2px;
+}
+
 /* Honor the OS "reduce motion" setting: stop looping/decorative animation and smooth scrolling. */
 @media (prefers-reduced-motion: reduce) {
   html {

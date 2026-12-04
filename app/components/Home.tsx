@@ -110,7 +110,7 @@ export function Home({ contributionYears }: HomeProps) {
       <AnimatedBackground highlightedIcon={heroOpacity > 0 ? hobby?.icon : undefined} />
       {/* Not held back for the paper background (only the decorative icons are): the content, and the hero
           headshot that is the page's largest paint, show on first paint over the paper-colored page. */}
-      <main className="relative z-20">
+      <main id="main" className="relative z-20">
         {/* The Journey layer is pinned (sticky) for exactly the length of this track: the hero plus the Journey
             spacer. When the track ends it's released natively and Projects follows directly behind it. */}
         <div className={styles.pinnedTrack}>

@@ -537,6 +537,11 @@
   text-decoration: none;
 }
 
+/* The focus ring goes on the icon tile (with the dots' ring, below), not around the tile and its label. */
+.contactItem:focus-visible {
+  outline: none;
+}
+
 .contactLabel {
   font-size: 0.8rem;
   font-weight: 500;
@@ -640,7 +645,7 @@
 
 .testimonialDot:focus-visible,
 .testimonialPause:focus-visible,
-.contactLink:focus-visible {
+.contactItem:focus-visible .contactLink {
   outline: 2px solid rgb(var(--coral-ink));
   outline-offset: 3px;
 }
