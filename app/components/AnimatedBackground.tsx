@@ -8,13 +8,12 @@ import { clearIcons } from '../utils/iconClearance';
 import styles from './AnimatedBackground.module.css';
 
 /**
- * Depth parallax: over the whole page, the paper drifts up by PAPER_SHIFT_VH and the icons (nearer the
- * reader) by ICONS_SHIFT_VH, both much slower than the content, so the page reads as layers. Both start at
- * rest at the top of the page, so the hero shows the icons exactly where constants/icons.ts places them, and
- * the paper runs PAPER_SHIFT_VH past the bottom of the screen so the drift never shows its edge.
+ * Parallax on the paper only: over the whole page it drifts up by PAPER_SHIFT_VH, much slower than the
+ * content, so the page reads as layers. It starts at rest at the top and runs PAPER_SHIFT_VH past the bottom
+ * of the screen so the drift never shows its edge. The icons don't scroll: they stay where constants/icons.ts
+ * places them and float in place above the paper.
  */
 const PAPER_SHIFT_VH = 6;
-const ICONS_SHIFT_VH = 16;
 
 function getIconDelay(delay: number, isDesktop: boolean) {
   return isDesktop ? Math.min(delay * 0.2, 0.5) : delay;
@@ -33,14 +32,12 @@ export const AnimatedBackground = memo(function AnimatedBackground({ highlighted
   const iconsRef = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
 
-  // Written straight to the two layers' transforms (compositor-only), never through React state.
+  // Written straight to the paper's transform (compositor-only), never through React state.
   useEffect(() => {
     const paper = paperRef.current;
-    const iconsLayer = iconsRef.current;
-    if (!paper || !iconsLayer) return;
+    if (!paper) return;
     if (reducedMotion) {
       paper.style.transform = '';
-      iconsLayer.style.transform = '';
       return;
     }
 
@@ -51,7 +48,6 @@ export const AnimatedBackground = memo(function AnimatedBackground({ highlighted
       rafId = null;
       const t = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       paper.style.transform = `translate3d(0, ${(-t * PAPER_SHIFT_VH).toFixed(3)}vh, 0)`;
-      iconsLayer.style.transform = `translate3d(0, ${(-t * ICONS_SHIFT_VH).toFixed(3)}vh, 0)`;
     };
     const schedule = () => {
       if (rafId === null) rafId = requestAnimationFrame(update);

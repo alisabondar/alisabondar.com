@@ -130,11 +130,11 @@
   backface-visibility: hidden;
 }
 
+/* Doesn't scroll: the icons stay put above the drifting paper and only float in place. */
 .iconsWrap {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  will-change: transform;
 }
 
 @media (max-width: 640px) {
