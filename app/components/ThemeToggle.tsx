@@ -19,6 +19,45 @@ function applyTheme(theme: Theme) {
   listeners.forEach((notify) => notify());
 }
 
+// Dark mode masks a second copy of the collage (AnimatedBackground.module.css). Fetching that mask ahead of
+// the switch keeps the unmasked photos from flashing on the first change to dark.
+const PRINTS_MASK = '/collage-prints-mask.png';
+let maskReady: Promise<void> | null = null;
+function preloadMask(): Promise<void> {
+  if (!maskReady) {
+    const img = new Image();
+    img.src = PRINTS_MASK;
+    maskReady = img.decode().catch(() => undefined);
+  }
+  return maskReady;
+}
+
+/**
+ * Switches the theme without flicker: every color changes in the same frame (per-element transitions are off
+ * while `theme-switching` is on the root), and where the browser supports it the page cross-fades once.
+ */
+async function switchTheme(next: Theme) {
+  const root = document.documentElement;
+  if (next === 'dark') {
+    // Never wait long: a slow network gets the switch anyway.
+    await Promise.race([preloadMask(), new Promise((resolve) => setTimeout(resolve, 300))]);
+  }
+  const commit = () => {
+    root.classList.add('theme-switching');
+    applyTheme(next);
+  };
+  const settle = () => root.classList.remove('theme-switching');
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && typeof document.startViewTransition === 'function') {
+    document.startViewTransition(commit).finished.finally(settle);
+  } else {
+    commit();
+    // Two frames: the new colors paint first, then transitions come back for hovers and the like.
+    requestAnimationFrame(() => requestAnimationFrame(settle));
+  }
+}
+
 function subscribe(onChange: () => void) {
   listeners.add(onChange);
   return () => listeners.delete(onChange);
@@ -40,7 +79,7 @@ export function ThemeToggle() {
   useEffect(() => {
     const mql = window.matchMedia(DARK_QUERY);
     const follow = () => {
-      if (!savedTheme()) applyTheme(mql.matches ? 'dark' : 'light');
+      if (!savedTheme()) void switchTheme(mql.matches ? 'dark' : 'light');
     };
     mql.addEventListener('change', follow);
     return () => mql.removeEventListener('change', follow);
@@ -48,7 +87,7 @@ export function ThemeToggle() {
 
   const toggle = () => {
     const next: Theme = getTheme() === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
+    void switchTheme(next);
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
@@ -63,6 +102,9 @@ export function ThemeToggle() {
       type="button"
       className={`${styles.toggle} await-background`}
       onClick={toggle}
+      // Start fetching the dark-mode mask as soon as the reader reaches for the button.
+      onPointerEnter={preloadMask}
+      onFocus={preloadMask}
       aria-label={label}
       title={label}
       data-icon-clear="fixed"

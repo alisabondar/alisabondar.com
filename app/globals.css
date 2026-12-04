@@ -127,6 +127,21 @@ html[data-bg-pending] .await-background {
 }
 
 /* Honor the OS "reduce motion" setting: stop looping/decorative animation and smooth scrolling. */
+/* While the theme switches, every color changes in the same frame (see ThemeToggle.tsx). */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* ...and the page cross-fades once, instead of each element fading at its own speed. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+  animation-timing-function: ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
