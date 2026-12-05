@@ -35,8 +35,8 @@ export const projects: Project[] = [
     },
   },
   {
-    title: 'Florascape',
-    url: 'https://florascaper.vercel.app/',
+    title: 'SoilMate',
+    url: 'https://soilmate.dev/',
     screenshot: '/florascape.png',
     details: {
       pitch: "Turns your yard's size, sunlight, and ZIP code into an editable pixel-art garden and a deck of plant cards for beginner gardeners.",
@@ -59,8 +59,8 @@ export const projects: Project[] = [
     },
   },
   {
-    title: 'Daily Diff',
-    url: 'https://daily-diff-news.vercel.app/',
+    title: 'Since Yesterday',
+    url: 'https://sinceyesterday.io/',
     // New visitors land on a setup form; the screenshot of a finished front page shows the product better.
     livePreview: false,
     screenshot: '/daily-diff-v2.png',
