@@ -43,7 +43,7 @@ export const projects: Project[] = [
       underTheHood: 'Real frost dates and hardiness zones ground the AI’s picks; deterministic code owns every bed’s geometry, so model coordinates are never trusted.',
       stack: ['Next.js', 'Gemini', 'Zod'],
       status: 'Beta',
-      codeUrl: 'https://github.com/alisabondar/florascape',
+      codeUrl: 'https://github.com/alisabondar/soilmate',
     },
   },
   {
@@ -69,7 +69,7 @@ export const projects: Project[] = [
       underTheHood: 'One scheduled GitHub Actions scrub serves every reader; personal ranking runs in the browser, and settings stay local until you opt into GitHub sign-in.',
       stack: ['React', 'Supabase', 'GitHub Actions', 'LLMs'],
       status: 'Live',
-      codeUrl: 'https://github.com/alisabondar/daily-diff',
+      codeUrl: 'https://github.com/alisabondar/since-yesterday',
     },
   },
 ];
