@@ -42,7 +42,7 @@ export const projects: Project[] = [
       pitch: "Turns your yard's size, sunlight, and ZIP code into an editable pixel-art garden and a deck of plant cards for beginner gardeners.",
       underTheHood: 'Real frost dates and hardiness zones ground the AI’s picks; deterministic code owns every bed’s geometry, so model coordinates are never trusted.',
       stack: ['Next.js', 'Gemini', 'Zod'],
-      status: 'Beta',
+      status: 'Live',
       codeUrl: 'https://github.com/alisabondar/soilmate',
     },
   },
