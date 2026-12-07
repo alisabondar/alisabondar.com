@@ -37,7 +37,7 @@ export const projects: Project[] = [
   {
     title: 'SoilMate',
     url: 'https://soilmate.dev/',
-    screenshot: '/florascape.png',
+    screenshot: '/soilmate.png',
     details: {
       pitch: "Turns your yard's size, sunlight, and ZIP code into an editable pixel-art garden and a deck of plant cards for beginner gardeners.",
       underTheHood: 'Real frost dates and hardiness zones ground the AI’s picks; deterministic code owns every bed’s geometry, so model coordinates are never trusted.',
